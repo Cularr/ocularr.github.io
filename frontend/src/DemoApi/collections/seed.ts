@@ -2,7 +2,7 @@ import { GLOBAL_DELAY_PROFILE_ORDER, ROOT_FOLDER } from '../constants';
 import { JsonObject, JsonValue, Protocol } from '../DemoTypes';
 import { seedProvider } from '../providers/providers';
 import { qualityDefinitions } from '../qualities/model';
-import { defaultQualityProfiles } from '../qualities/profiles';
+import { defaultQualityProfiles, PROFILE_IDS } from '../qualities/profiles';
 import { Collections } from './items';
 
 export const INDEXERS: {
@@ -14,33 +14,38 @@ export const INDEXERS: {
 }[] = [
   {
     id: 1,
-    name: 'NZBgeek',
+    name: 'Speech Bubble Indexer',
     protocol: 'usenet',
     implementation: 'Newznab',
-    values: { baseUrl: 'https://nzbgeek.example', apiKey: 'demo' },
+    values: { baseUrl: 'https://speechbubble.example', apiKey: 'demo' },
   },
   {
     id: 2,
-    name: 'DrunkenSlug',
+    name: 'Inkwell Indexer',
     protocol: 'usenet',
     implementation: 'Newznab',
-    values: { baseUrl: 'https://drunkenslug.example', apiKey: 'demo' },
+    values: { baseUrl: 'https://inkwell.example', apiKey: 'demo' },
   },
   {
     id: 3,
-    name: 'IPTorrents',
+    name: 'Screentone Indexer',
     protocol: 'torrent',
-    implementation: 'IPTorrents',
-    values: {},
+    implementation: 'Torznab',
+    values: { baseUrl: 'https://screentone.example', apiKey: 'demo' },
   },
   {
     id: 4,
-    name: 'TorrentLeech',
+    name: 'Sweatdrop Indexer',
     protocol: 'torrent',
-    implementation: 'Torrentleech',
-    values: { apiKey: 'demo' },
+    implementation: 'Torznab',
+    values: { baseUrl: 'https://sweatdrop.example', apiKey: 'demo' },
   },
 ];
+
+export const DOWNLOAD_CLIENTS: Record<Protocol, string> = {
+  usenet: 'Wobbly Teapot',
+  torrent: 'Grumpy Toaster',
+};
 
 function compact<T>(items: (T | null)[]) {
   return items.filter((item): item is T => item !== null);
@@ -89,10 +94,10 @@ export function seedCollections(): Collections {
         'downloadclient',
         'Sabnzbd',
         1,
-        'SABnzbd',
+        DOWNLOAD_CLIENTS.usenet,
         {},
         {
-          host: 'sabnzbd',
+          host: 'wobbly-teapot',
           apiKey: 'demo',
         }
       ),
@@ -100,10 +105,10 @@ export function seedCollections(): Collections {
         'downloadclient',
         'QBittorrent',
         2,
-        'qBittorrent',
+        DOWNLOAD_CLIENTS.torrent,
         {},
         {
-          host: 'qbittorrent',
+          host: 'grumpy-toaster',
           username: 'admin',
           password: 'demo',
         }
@@ -117,7 +122,7 @@ export function seedCollections(): Collections {
         'Plex Watchlist',
         {
           rootFolderPath: ROOT_FOLDER,
-          qualityProfileId: 4,
+          qualityProfileId: PROFILE_IDS.medium,
         },
         { accessToken: 'demo' }
       ),
@@ -149,14 +154,16 @@ export function seedCollections(): Collections {
           onUpgrade: true,
           onRename: true,
           onSeriesDelete: true,
-          onEpisodeFileDelete: true,
-          onEpisodeFileDeleteForUpgrade: true,
+          onWorkFileDelete: true,
+          onWorkFileDeleteForUpgrade: true,
         },
         { host: 'plex', authToken: 'demo' }
       ),
     ]),
+    pluginsource: [],
     metadata: compact(
       [
+        ['ComicTagsMetadata', 'Comic Tags'],
         ['XbmcMetadata', 'Kodi (XBMC) / Emby'],
         ['RoksboxMetadata', 'Roksbox'],
         ['WdtvMetadata', 'WDTV'],
@@ -175,16 +182,16 @@ export function seedCollections(): Collections {
     customformat: [
       {
         id: 1,
-        name: 'x265 (HD)',
+        name: 'Digital release',
         includeCustomFormatWhenRenaming: false,
         specifications: [
           seedSpecification(
-            'x265',
+            'Digital',
             'ReleaseTitleSpecification',
-            '[xh][ ._-]?265|\\bHEVC(\\b|\\d)',
+            '\\bdigital\\b',
             { required: true }
           ),
-          seedSpecification('Not 2160p', 'ResolutionSpecification', 2160, {
+          seedSpecification('Exclude ELQ', 'ResolutionSpecification', 1, {
             negate: true,
             required: true,
           }),
@@ -206,11 +213,10 @@ export function seedCollections(): Collections {
     delayprofile: [
       {
         id: 1,
-        enableUsenet: true,
-        enableTorrent: true,
-        preferredProtocol: 'usenet',
-        usenetDelay: 0,
-        torrentDelay: 0,
+        items: [
+          { protocol: 'usenet', name: 'Usenet', allowed: true, delay: 0 },
+          { protocol: 'torrent', name: 'Torrent', allowed: true, delay: 0 },
+        ],
         bypassIfHighestQuality: true,
         bypassIfAboveCustomFormatScore: false,
         minimumCustomFormatScore: 0,
@@ -225,9 +231,9 @@ export function seedCollections(): Collections {
         enabled: true,
         required: [],
         ignored: ['HC', 'hardsub'],
-        airDateRestriction: false,
-        airDateGracePeriod: 0,
-        allowSeasonPackWithoutAllEpisodesAired: false,
+        releaseDateRestriction: false,
+        releaseDateGracePeriod: 0,
+        allowVolumePackWithoutAllChaptersReleased: false,
         indexerIds: [],
         tags: [],
         excludedTags: [],
@@ -252,8 +258,16 @@ export function seedCollections(): Collections {
     ],
     customfilter: [],
     importlistexclusion: [
-      { id: 1, tvdbId: 121361, title: 'Game of Thrones' },
-      { id: 2, tvdbId: 305288, title: 'Stranger Things' },
+      {
+        id: 1,
+        foreignSeriesId: 'a937304b-008a-824c-82f6-5faa29a138c8',
+        title: 'Little Nemo in Slumberland',
+      },
+      {
+        id: 2,
+        foreignSeriesId: 'e91c6d49-ebf5-8f04-aecf-f808a27829c7',
+        title: 'Krazy Kat',
+      },
     ],
     qualityprofile: defaultQualityProfiles(),
     qualitydefinition: qualityDefinitions(),

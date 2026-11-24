@@ -118,9 +118,11 @@
   background-color: var(--accent);
   color: var(--accentInk);
   font-weight: 600;
+  opacity: 0;
   transform: translateY(-200%);
 
   &:focus {
+    opacity: 1;
     transform: none;
   }
 }
