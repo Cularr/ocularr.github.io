@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useContext } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import { Feature } from './Features';
 import styles from './FeatureItem.module.css';
 
@@ -10,6 +11,7 @@ interface FeatureItemProps {
 
 function FeatureItem({ feature, onShowPress }: FeatureItemProps) {
   const { icon: Icon } = feature;
+  const isPrerender = useContext(PrerenderContext);
 
   const handleShowPress = useCallback(() => {
     onShowPress(feature.route);
@@ -22,15 +24,17 @@ function FeatureItem({ feature, onShowPress }: FeatureItemProps) {
         <h3 className={styles.title}>{feature.title}</h3>
         <p className={styles.text}>{feature.text}</p>
       </div>
-      <button
-        className={styles.show}
-        type="button"
-        title={`Open ${feature.route} in the demo`}
-        onClick={handleShowPress}
-      >
-        Show in demo
-        <ArrowUp size={14} />
-      </button>
+      {isPrerender ? null : (
+        <button
+          className={styles.show}
+          type="button"
+          title={`Open ${feature.route} in the demo`}
+          onClick={handleShowPress}
+        >
+          Show in demo
+          <ArrowUp size={14} />
+        </button>
+      )}
     </li>
   );
 }

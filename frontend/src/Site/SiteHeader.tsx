@@ -1,5 +1,12 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import Logo from 'Components/Logo';
 import { currentTheme, type Theme } from './demoWindow';
 import styles from './SiteHeader.module.css';
@@ -23,6 +30,7 @@ function saveTheme(theme: Theme) {
 }
 
 function SiteHeader() {
+  const isPrerender = useContext(PrerenderContext);
   const [theme, setTheme] = useState<Theme>(currentTheme);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -101,30 +109,32 @@ function SiteHeader() {
           ))}
         </nav>
 
-        <div className={styles.actions}>
-          <button
-            className={styles.iconButton}
-            type="button"
-            aria-label={
-              theme === 'dark'
-                ? 'Switch to light theme'
-                : 'Switch to dark theme'
-            }
-            onClick={handleThemePress}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button
-            className={styles.menuButton}
-            type="button"
-            aria-label="Menu"
-            aria-controls="site-navigation"
-            aria-expanded={isMenuOpen}
-            onClick={handleMenuPress}
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        {isPrerender ? null : (
+          <div className={styles.actions}>
+            <button
+              className={styles.iconButton}
+              type="button"
+              aria-label={
+                theme === 'dark'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
+              }
+              onClick={handleThemePress}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button
+              className={styles.menuButton}
+              type="button"
+              aria-label="Menu"
+              aria-controls="site-navigation"
+              aria-expanded={isMenuOpen}
+              onClick={handleMenuPress}
+            >
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import { ArrowDownToLine, Github, TriangleAlert } from 'lucide-react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useContext } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import {
   isMobileDevice,
   platformName,
@@ -15,6 +16,7 @@ interface HeroProps {
 }
 
 function Hero({ selection, demoRequest }: HeroProps) {
+  const isPrerender = useContext(PrerenderContext);
   const handleDownloadPress = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault();
@@ -39,16 +41,18 @@ function Hero({ selection, demoRequest }: HeroProps) {
               it upgrades the file you already have. Bring your own reader.
             </p>
             <div className={styles.actions}>
-              <a
-                className={styles.primary}
-                href={toHash(selection)}
-                onClick={handleDownloadPress}
-              >
-                <ArrowDownToLine size={18} />
-                {isMobileDevice()
-                  ? 'See install options'
-                  : `Download for ${platformName(selection)}`}
-              </a>
+              {isPrerender ? null : (
+                <a
+                  className={styles.primary}
+                  href={toHash(selection)}
+                  onClick={handleDownloadPress}
+                >
+                  <ArrowDownToLine size={18} />
+                  {isMobileDevice()
+                    ? 'See install options'
+                    : `Download for ${platformName(selection)}`}
+                </a>
+              )}
               <a
                 className={styles.secondary}
                 href="https://github.com/cularr/ocularr"
@@ -85,10 +89,19 @@ function Hero({ selection, demoRequest }: HeroProps) {
 
         <div id="demo" className={styles.demo}>
           <DemoFrame request={demoRequest} />
-          <p className={styles.caption}>
-            <strong>Try it here.</strong> This is the Ocularr interface, running
-            in your browser with a sample library.
-          </p>
+          {isPrerender ? (
+            <p className={styles.caption}>
+              <strong>Enable JavaScript to try it here.</strong> This is the
+              Ocularr interface with a sample library.
+              <br />
+              Covers of AlphaPolis titles provided by Hanmoto.
+            </p>
+          ) : (
+            <p className={styles.caption}>
+              <strong>Try it here.</strong> This is the Ocularr interface,
+              running in your browser with a sample library.
+            </p>
+          )}
         </div>
       </div>
     </section>

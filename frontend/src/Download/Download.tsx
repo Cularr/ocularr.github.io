@@ -6,7 +6,8 @@ import {
   Server,
   Terminal,
 } from 'lucide-react';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useContext, useEffect } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import Section from 'Components/Section';
 import ArchLinuxGuide from './Guides/ArchLinuxGuide';
 import DebianGuide from './Guides/DebianGuide';
@@ -79,6 +80,12 @@ function renderGuide({ platform, variant }: Selection) {
   }
 }
 
+const SELECTIONS = platforms.flatMap<Selection>((p) =>
+  p.variants.length > 0
+    ? p.variants.map((v) => ({ platform: p.id, variant: v.id }))
+    : [{ platform: p.id, variant: null }]
+);
+
 function revealDownload(hash: string) {
   const section = document.getElementById('download');
 
@@ -103,7 +110,7 @@ function revealDownload(hash: string) {
 }
 
 function Download({ selection, onSelectionChange }: DownloadProps) {
-  const platform = platforms.find((p) => p.id === selection.platform);
+  const isPrerender = useContext(PrerenderContext);
 
   const changeSelection = useCallback(
     (next: Selection) => {
@@ -179,6 +186,7 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
 
   const handleVariantKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      const platform = platforms.find((p) => p.id === selection.platform);
       const variants = platform?.variants ?? [];
       const index = variants.findIndex((v) => v.id === selection.variant);
       let nextIndex = index;
@@ -208,19 +216,17 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
         .getElementById(`variant-tab-${selection.platform}-${next.id}`)
         ?.focus();
     },
-    [platform, selection.platform, selection.variant, changeSelection]
+    [selection.platform, selection.variant, changeSelection]
   );
 
-  return (
-    <Section
-      id="download"
-      title="Download"
-      lede="Pick your platform and follow the steps."
-    >
-      <div className={styles.panel}>
+  function renderSelection(current: Selection) {
+    const platform = platforms.find((p) => p.id === current.platform);
+
+    return (
+      <>
         <div
           className={styles.platforms}
-          role="tablist"
+          role={isPrerender ? undefined : 'tablist'}
           aria-label="Platform"
           onKeyDown={handlePlatformKeyDown}
         >
@@ -230,7 +236,7 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
               id={p.id}
               name={p.name}
               icon={ICONS[p.id]}
-              isSelected={p.id === selection.platform}
+              isSelected={p.id === current.platform}
               onPress={handlePlatformPress}
             />
           ))}
@@ -240,7 +246,7 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
           <div className={styles.variants}>
             <div
               className={styles.segmented}
-              role="tablist"
+              role={isPrerender ? undefined : 'tablist'}
               aria-label={platform.name}
               onKeyDown={handleVariantKeyDown}
             >
@@ -250,7 +256,7 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
                   id={v.id}
                   platformId={platform.id}
                   name={v.name}
-                  isSelected={v.id === selection.variant}
+                  isSelected={v.id === current.variant}
                   onPress={handleVariantPress}
                 />
               ))}
@@ -259,13 +265,37 @@ function Download({ selection, onSelectionChange }: DownloadProps) {
         ) : null}
 
         <div
-          id="download-panel"
+          id={isPrerender ? undefined : 'download-panel'}
           className={styles.guide}
-          role="tabpanel"
-          aria-labelledby={`platform-tab-${selection.platform}`}
+          role={isPrerender ? undefined : 'tabpanel'}
+          aria-labelledby={
+            isPrerender ? undefined : `platform-tab-${current.platform}`
+          }
         >
-          {renderGuide(selection)}
+          {renderGuide(current)}
         </div>
+      </>
+    );
+  }
+
+  return (
+    <Section
+      id="download"
+      title="Download"
+      lede="Pick your platform and follow the steps."
+    >
+      <div className={styles.panel}>
+        {isPrerender
+          ? SELECTIONS.map((current) => (
+              <div
+                key={toHash(current)}
+                id={toHash(current).slice(1)}
+                className={styles.option}
+              >
+                {renderSelection(current)}
+              </div>
+            ))
+          : renderSelection(selection)}
       </div>
     </Section>
   );

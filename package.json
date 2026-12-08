@@ -7,7 +7,7 @@
   "scripts": {
     "prestart": "node --experimental-strip-types scripts/ensureDemo.mts",
     "start": "vite",
-    "build:app": "node -e \"require('fs').rmSync('assets', { recursive: true, force: true })\" && vite build",
+    "build:app": "node -e \"require('fs').rmSync('assets', { recursive: true, force: true })\" && vite build && node --experimental-strip-types scripts/prerender.mts",
     "build": "yarn build:app && yarn build:demo && node --experimental-strip-types scripts/assembleSite.mts",
     "preview": "vite preview",
     "types:css": "tcm frontend/src --camelCase --pattern \"**/*.module.css\"",

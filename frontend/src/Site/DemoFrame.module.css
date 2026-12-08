@@ -67,10 +67,6 @@
   aspect-ratio: 1130 / 637;
 }
 
-.isPhone {
-  aspect-ratio: 430 / 760;
-}
-
 .stage {
   position: absolute;
   top: 0;
@@ -166,6 +162,12 @@
   .poster,
   .frame {
     transition: none;
+  }
+}
+
+@media (max-width: 599px) and (orientation: portrait) {
+  .viewport {
+    aspect-ratio: 430 / 760;
   }
 }
 

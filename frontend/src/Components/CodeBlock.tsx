@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import { Check, Copy } from 'lucide-react';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import styles from './CodeBlock.module.css';
 
 export interface CodeVariant {
@@ -20,6 +21,7 @@ const copyMessages = {
 };
 
 function CodeBlock({ variants, prompt = '$' }: CodeBlockProps) {
+  const isPrerender = useContext(PrerenderContext);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copyStatus, setCopyStatus] = useState<'success' | 'error' | null>(
     null
@@ -63,37 +65,39 @@ function CodeBlock({ variants, prompt = '$' }: CodeBlockProps) {
 
   return (
     <div className={styles.block}>
-      <div className={styles.bar}>
-        <div className={styles.variants} role="group" aria-label="Variant">
-          {variants.map((variant, index) => (
-            <button
-              key={variant.label}
-              className={classNames(
-                styles.variant,
-                index === selectedIndex && styles.isSelected
-              )}
-              type="button"
-              aria-pressed={index === selectedIndex}
-              value={index}
-              onClick={handleVariantPress}
-            >
-              {variant.label}
-            </button>
-          ))}
+      {isPrerender ? null : (
+        <div className={styles.bar}>
+          <div className={styles.variants} role="group" aria-label="Variant">
+            {variants.map((variant, index) => (
+              <button
+                key={variant.label}
+                className={classNames(
+                  styles.variant,
+                  index === selectedIndex && styles.isSelected
+                )}
+                type="button"
+                aria-pressed={index === selectedIndex}
+                value={index}
+                onClick={handleVariantPress}
+              >
+                {variant.label}
+              </button>
+            ))}
+          </div>
+          <button
+            className={styles.copy}
+            type="button"
+            aria-label="Copy to clipboard"
+            onClick={handleCopyPress}
+          >
+            {isCopied ? <Check size={14} /> : <Copy size={14} />}
+            <span>{copyMessage.label}</span>
+          </button>
+          <span className={styles.status} role="status">
+            {copyMessage.status}
+          </span>
         </div>
-        <button
-          className={styles.copy}
-          type="button"
-          aria-label="Copy to clipboard"
-          onClick={handleCopyPress}
-        >
-          {isCopied ? <Check size={14} /> : <Copy size={14} />}
-          <span>{copyMessage.label}</span>
-        </button>
-        <span className={styles.status} role="status">
-          {copyMessage.status}
-        </span>
-      </div>
+      )}
       <pre className={styles.code}>
         {selected.code.split('\n').map((line, index) => (
           <span key={`${index}-${line}`} className={styles.line}>

@@ -1,10 +1,12 @@
 import classNames from 'classnames';
-import React, { useCallback } from 'react';
+import React, { useCallback, useContext } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
+import { PlatformId, toHash } from './platforms';
 import styles from './VariantTab.module.css';
 
 interface VariantTabProps {
   id: string;
-  platformId: string;
+  platformId: PlatformId;
   name: string;
   isSelected: boolean;
   onPress: (id: string) => void;
@@ -17,9 +19,23 @@ function VariantTab({
   isSelected,
   onPress,
 }: VariantTabProps) {
+  const isPrerender = useContext(PrerenderContext);
+
   const handlePress = useCallback(() => {
     onPress(id);
   }, [id, onPress]);
+
+  if (isPrerender) {
+    return (
+      <a
+        className={classNames(styles.tab, isSelected && styles.isSelected)}
+        href={toHash({ platform: platformId, variant: id })}
+        aria-current={isSelected}
+      >
+        {name}
+      </a>
+    );
+  }
 
   return (
     <button

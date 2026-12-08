@@ -34,6 +34,15 @@
   padding: 24px 28px 32px;
 }
 
+.option:not(:first-child),
+.panel:has(.option:target) .option:first-child:not(:target) {
+  display: none;
+}
+
+.option:target {
+  display: block;
+}
+
 @media (--breakpointSmall) {
   .variants {
     padding: 16px 16px 0;

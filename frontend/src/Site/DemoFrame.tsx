@@ -2,11 +2,13 @@ import classNames from 'classnames';
 import { Maximize2, Play } from 'lucide-react';
 import React, {
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
+import PrerenderContext from 'App/PrerenderContext';
 import {
   currentTheme,
   DEMO_BASE,
@@ -35,20 +37,19 @@ interface DemoFrameProps {
 }
 
 function DemoFrame({ request }: DemoFrameProps) {
+  const isPrerender = useContext(PrerenderContext);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState('/');
   const [theme, setTheme] = useState<Theme>(currentTheme);
   const isPhone = useMemo(isPhoneDevice, []);
   const isSmallScreen = useMediaQuery(SMALL_SCREEN);
-  const isPortraitScreen = useMediaQuery(PORTRAIT_SCREEN);
   const [scale, setScale] = useState(1);
   const [frameSrc, setFrameSrc] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const handledNonce = useRef(0);
   const revealTimer = useRef<number>();
   const isLive = !isPhone && !isSmallScreen;
-  const isPhoneLayout = isPhone && isPortraitScreen;
 
   useEffect(() => {
     setIsLoaded(false);
@@ -59,7 +60,7 @@ function DemoFrame({ request }: DemoFrameProps) {
   useEffect(() => {
     const viewport = viewportRef.current;
 
-    if (isPhoneLayout || !viewport) {
+    if (!viewport) {
       return undefined;
     }
 
@@ -72,7 +73,7 @@ function DemoFrame({ request }: DemoFrameProps) {
     return () => {
       observer.disconnect();
     };
-  }, [isPhoneLayout]);
+  }, []);
 
   useEffect(() => {
     if (!isLive || frameSrc) {
@@ -204,54 +205,50 @@ function DemoFrame({ request }: DemoFrameProps) {
       <div className={styles.addressBar}>
         <span className={styles.address}>ocularr.local{path}</span>
         <span className={styles.sample}>sample data</span>
-        <a
-          className={styles.open}
-          href={routeUrl(path)}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Open the demo in a new tab"
-          title="Open the demo in a new tab"
-        >
-          <Maximize2 size={14} />
-        </a>
+        {isPrerender ? null : (
+          <a
+            className={styles.open}
+            href={routeUrl(path)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open the demo in a new tab"
+            title="Open the demo in a new tab"
+          >
+            <Maximize2 size={14} />
+          </a>
+        )}
       </div>
 
-      {isPhoneLayout ? (
-        <div className={classNames(styles.viewport, styles.isPhone)}>
-          <img
-            className={styles.poster}
-            src={`/img/demo-${theme}-mobile.avif`}
-            alt=""
+      <div ref={viewportRef} className={styles.viewport}>
+        {isLive ? (
+          <a className={styles.skip} href="#features">
+            Skip the demo
+          </a>
+        ) : null}
+        <picture>
+          <source
+            media={PORTRAIT_SCREEN}
+            srcSet={`/img/demo-${theme}-mobile.avif`}
             width={PHONE_WIDTH}
             height={PHONE_HEIGHT}
           />
-          <a className={styles.launch} href={routeUrl('/')}>
-            <Play size={16} />
-            Open the live demo
-          </a>
-        </div>
-      ) : (
-        <div ref={viewportRef} className={styles.viewport}>
-          {isLive ? (
-            <a className={styles.skip} href="#features">
-              Skip the demo
-            </a>
-          ) : null}
+          <img
+            className={classNames(
+              styles.poster,
+              isLive && isLoaded && styles.isHidden
+            )}
+            src={`/img/demo-${theme}.avif`}
+            alt=""
+            width={DEMO_WIDTH}
+            height={DEMO_HEIGHT}
+          />
+        </picture>
+        {isLive ? (
           <div
             className={styles.stage}
             style={{ transform: `scale(${scale})` }}
           >
-            <img
-              className={classNames(
-                styles.poster,
-                isLive && isLoaded && styles.isHidden
-              )}
-              src={`/img/demo-${theme}.avif`}
-              alt=""
-              width={DEMO_WIDTH}
-              height={DEMO_HEIGHT}
-            />
-            {isLive && frameSrc ? (
+            {frameSrc ? (
               <iframe
                 ref={frameRef}
                 className={classNames(
@@ -264,14 +261,14 @@ function DemoFrame({ request }: DemoFrameProps) {
               />
             ) : null}
           </div>
-          {isLive ? null : (
-            <a className={styles.launch} href={routeUrl('/')}>
-              <Play size={16} />
-              Open the live demo
-            </a>
-          )}
-        </div>
-      )}
+        ) : null}
+        {isLive || isPrerender ? null : (
+          <a className={styles.launch} href={routeUrl('/')}>
+            <Play size={16} />
+            Open the live demo
+          </a>
+        )}
+      </div>
     </div>
   );
 }
