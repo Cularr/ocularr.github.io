@@ -39,7 +39,7 @@ type SampleSeries = Pick<
     externalLinks: {
       name: string;
       externalId?: string;
-      url: string;
+      url?: string;
       relationshipType: number;
     }[];
   };
@@ -65,7 +65,8 @@ function toSeriesData(
       })),
       externalLinks: sample.metadata.externalLinks.filter(
         (link) =>
-          link.relationshipType === SOURCE_RELATIONSHIP_TYPE && link.url.trim()
+          link.relationshipType === SOURCE_RELATIONSHIP_TYPE &&
+          !link.url?.startsWith('feed:')
       ),
     },
     ...config,

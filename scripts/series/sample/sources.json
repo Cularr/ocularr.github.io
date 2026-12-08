@@ -12,6 +12,12 @@
     "iconUrl": "/demo/SourceIcons/gcd.d7f860e2c4.svg"
   },
   {
+    "code": "hanmoto",
+    "title": "版元ドットコム",
+    "text": "Cover images of [AlphaPolis](https://www.alphapolis.co.jp/) titles from [版元ドットコム (Hanmoto)](https://www.hanmoto.com/), used as permitted by the publisher (書影利用可). See Hanmoto's [terms for cover use](https://www.hanmoto.com/use_bibliographic_information).",
+    "iconUrl": "/demo/SourceIcons/hanmoto.f5e8eb1207.svg"
+  },
+  {
     "code": "jajanken",
     "title": "jajanken",
     "text": "Modified metadata from [jajanken](https://www.jajanken.net/). Third-party data follows its [source's terms](https://www.jajanken.net/about).",

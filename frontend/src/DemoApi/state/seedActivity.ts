@@ -7,6 +7,12 @@ import { buildRelease, sceneName } from './releaseFactory';
 import { isPlaceholderTitle } from './seedWorks';
 import { DemoDb, nextId } from './store';
 
+const BLACK_JACK = '46f7c8eb-6891-8ecd-ab8e-198078e4c0e9';
+const UBUNCHU = 'a22ac950-94a7-81c5-966b-48e0e53da583';
+const SHOU_CHAN = 'd4e34ef9-2fc7-8cff-9dc3-e54efc83e0c1';
+const JUNGLE_COMICS = '2bd006fa-d41a-8b97-b044-b37b01e70a93';
+const ACTIVITY_SERIES = [BLACK_JACK, UBUNCHU, SHOU_CHAN, JUNGLE_COMICS];
+
 function latestReleased(db: DemoDb, seriesId: number) {
   const now = Date.now();
 
@@ -16,7 +22,7 @@ function latestReleased(db: DemoDb, seriesId: number) {
         e.seriesId === seriesId &&
         e.monitored &&
         Date.parse(e.releaseDateUtc) < now &&
-        !isPlaceholderTitle(e.title)
+        (!e.title || !isPlaceholderTitle(e.title))
     )
     .sort(
       (a, b) => Date.parse(b.releaseDateUtc) - Date.parse(a.releaseDateUtc)
@@ -36,7 +42,7 @@ export function seedQueue(db: DemoDb) {
     failAt: number | null;
   }[] = [
     {
-      foreignSeriesId: '0ea910ee-2871-810d-9a95-82ef294b2693',
+      foreignSeriesId: BLACK_JACK,
       quality: 'Digital HQ',
       protocol: 'usenet',
       group: 'NOCTURNE',
@@ -46,7 +52,7 @@ export function seedQueue(db: DemoDb) {
       failAt: null,
     },
     {
-      foreignSeriesId: '2bd006fa-d41a-8b97-b044-b37b01e70a93',
+      foreignSeriesId: JUNGLE_COMICS,
       quality: 'Digital MQ',
       protocol: 'torrent',
       group: 'KESTREL',
@@ -56,7 +62,7 @@ export function seedQueue(db: DemoDb) {
       failAt: null,
     },
     {
-      foreignSeriesId: 'a22ac950-94a7-81c5-966b-48e0e53da583',
+      foreignSeriesId: UBUNCHU,
       quality: 'Digital HQ',
       protocol: 'usenet',
       group: 'LAMPLIGHT',
@@ -108,9 +114,21 @@ export function seedQueue(db: DemoDb) {
 }
 
 export function seedHistory(db: DemoDb) {
-  const recentFiles = [...db.workFiles]
-    .sort((a, b) => Date.parse(b.dateAdded) - Date.parse(a.dateAdded))
-    .slice(0, 12);
+  const recentFiles = db.series
+    .filter((s) => ACTIVITY_SERIES.includes(s.foreignSeriesId))
+    .flatMap((s) =>
+      db.workFiles
+        .filter((f) => f.seriesId === s.id)
+        .sort((a, b) => Date.parse(b.dateAdded) - Date.parse(a.dateAdded))
+        .map((file, rank) => ({ file, rank }))
+    )
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        Date.parse(b.file.dateAdded) - Date.parse(a.file.dateAdded)
+    )
+    .slice(0, 12)
+    .map((e) => e.file);
 
   recentFiles.forEach((file) => {
     const work = db.works.find((e) => e.workFileId === file.id);
@@ -168,9 +186,7 @@ export function seedHistory(db: DemoDb) {
 }
 
 export function seedBlocklist(db: DemoDb) {
-  const series = db.series.find(
-    (s) => s.foreignSeriesId === '2bd006fa-d41a-8b97-b044-b37b01e70a93'
-  );
+  const series = db.series.find((s) => s.foreignSeriesId === JUNGLE_COMICS);
   const work = db.works
     .filter((e) => e.seriesId === series?.id && e.releaseDateUtc)
     .sort(

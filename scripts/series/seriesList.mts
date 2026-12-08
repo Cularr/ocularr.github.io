@@ -1,5 +1,6 @@
 export interface SeriesConfig {
   extraMonitoredCollectionId?: string;
+  rollingDatesFrom?: string;
   foreignSeriesId: string;
   qualityProfileId: number;
   library: boolean;
@@ -7,68 +8,12 @@ export interface SeriesConfig {
 
 export const SERIES: SeriesConfig[] = [
   {
-    foreignSeriesId: '1c60faf2-1a08-8211-9892-bcf258b72bad',
-    extraMonitoredCollectionId: '1c60faf2-1a08-8efc-8cd6-041b1ddaf97f',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '10c708d1-8447-8ccf-bd24-d65528e209a7',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: 'e6b9ad4f-6993-8117-9d80-cace85f48369',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '3e4b8dbd-8af1-8056-a8ae-b8643731a45a',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '7f283ea1-e030-826f-b102-d3b97306b2f5',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '2c9cf41f-399f-85a8-9b04-e36bab6d62bd',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: 'f9f3e80a-37bb-8715-9bdd-6d5b1042f4c6',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '180a0ac5-a423-8972-93e1-3d1d2f770407',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: 'ccaa656c-299f-8938-9d34-b68b78e06b93',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
     foreignSeriesId: '46f7c8eb-6891-8ecd-ab8e-198078e4c0e9',
     library: true,
     qualityProfileId: 4,
   },
   {
     foreignSeriesId: 'a22ac950-94a7-81c5-966b-48e0e53da583',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '9de2cbf4-5a6d-8d6e-b7c0-427f913b1221',
-    library: true,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '0ea910ee-2871-810d-9a95-82ef294b2693',
     library: true,
     qualityProfileId: 4,
   },
@@ -83,47 +28,7 @@ export const SERIES: SeriesConfig[] = [
     qualityProfileId: 4,
   },
   {
-    foreignSeriesId: '2eff84db-0ac0-883b-9b7a-7953c17008bc',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '0f1ebe45-354a-84dd-b8d5-bf8289b63248',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '271ebe03-7f4c-8f30-a1ff-5e39ce02b660',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '850fae41-3599-848c-b9b2-68767cf50c48',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: 'a4ac13f5-1e46-8a31-b1fc-8543d20efbbf',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
     foreignSeriesId: '461aa5d3-6fb6-8463-b21a-4f50b12ab306',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '20b61f2e-a78d-877e-9ee3-fe4427c051b6',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '2e99abae-8d97-8258-8678-995060254fc4',
-    library: false,
-    qualityProfileId: 4,
-  },
-  {
-    foreignSeriesId: '02b68ffd-b390-8ed9-b3e4-545f46f969bf',
     library: false,
     qualityProfileId: 4,
   },
@@ -133,8 +38,74 @@ export const SERIES: SeriesConfig[] = [
     library: true,
   },
   {
-    foreignSeriesId: '2e6a3583-cb1c-8809-9134-4e28f28a3935',
-    qualityProfileId: 4,
+    foreignSeriesId: 'cf2eb6e3-7ec7-80bc-af67-f5616aa9252e',
     library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'de5e0000-0000-8000-8000-000000000001',
+    rollingDatesFrom: '2026-01-05',
+    library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '10940343-88ae-80eb-9cac-28363ef2197a',
+    library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'cc25a5c0-69e5-8746-9438-3ba5fe520a17',
+    library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'c196b756-3dbf-88f6-9a59-56b8385aaf7b',
+    library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '527b1c91-f4ba-8f42-a039-5c66f34994b6',
+    library: true,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '75148231-2037-8a6b-97da-20b874b5d486',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'cbd79c7e-13c2-8bce-869b-9dda4cbc7739',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '6e93bbd6-035a-83d9-bddc-4f4016903348',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'd8dbb0ff-46ab-829c-8d9c-cc03d4df0173',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '14e7ae13-69c9-84a6-bca7-ad4f30666583',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '5d8a6ac1-afe1-830d-a54b-fda29733f1bc',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: '2bbf0b89-7810-8896-9190-e02d0d313b34',
+    library: false,
+    qualityProfileId: 4,
+  },
+  {
+    foreignSeriesId: 'c668d6ea-112a-80c3-8c54-f224e5c68b98',
+    library: false,
+    qualityProfileId: 4,
   },
 ];

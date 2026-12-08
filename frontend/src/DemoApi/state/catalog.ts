@@ -9,6 +9,7 @@ export function toDemoSeries(seriesData: SeriesData, id: number): DemoSeries {
   const {
     works: _works,
     extraMonitoredCollectionId: _extraMonitoredCollectionId,
+    rollingDatesFrom: _rollingDatesFrom,
     library: _library,
     ...rest
   } = seriesData;

@@ -142,7 +142,9 @@ export const searchRoutes: Route[] = [
     method: 'POST',
     pattern: /^\/release$/,
     handler: () =>
-      notAvailable('Grabbing releases is not available in the demo'),
+      notAvailable(
+        "D-don't get the wrong idea!\nYou can look, but touching is off-limits, baka!"
+      ),
   },
   {
     method: 'POST',

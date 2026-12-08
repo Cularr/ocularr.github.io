@@ -12,7 +12,8 @@ function SiteFooter() {
             <span className={styles.name}>Ocularr</span>
             <span>
               Free and open source, released under the GPL-3.0 license. A fork
-              of Sonarr, not affiliated with Team Sonarr or Servarr.
+              of Sonarr, not affiliated with Team Sonarr or Servarr. Forks
+              welcome. Spoons sold out, no restock planned.
             </span>
           </div>
         </div>

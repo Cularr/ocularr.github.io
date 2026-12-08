@@ -30,10 +30,10 @@ const FEATURES: Feature[] = [
   },
   {
     id: 'search',
-    route: '/series/witch-hat-atelier',
+    route: '/series/give-my-regards-to-black-jack',
     icon: UserSearch,
     title: 'Manual search',
-    text: 'See every release for a chapter or volume, compare quality, size and peers, and send the one you want to your download client.',
+    text: 'See every release for a chapter or volume, compare quality and size, then send the one you want to your download client. But not in this demo.',
   },
   {
     id: 'failed',

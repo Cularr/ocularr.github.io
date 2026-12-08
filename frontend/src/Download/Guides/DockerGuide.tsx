@@ -16,21 +16,13 @@ function DockerGuide() {
       //   { name: 'hotio', href: 'https://hotio.dev' },
       // ]}
       intro={
-        <>
-          <Note kind="warning" title="No Docker images yet">
-            <p>
-              We don&apos;t publish Docker images, and we don&apos;t plan to
-              release our own for now. If you want one, please contact{' '}
-              <a href="https://hotio.dev">hotio</a> or{' '}
-              <a href="https://www.linuxserver.io">linuxserver</a>.
-            </p>
-            <p>
-              There are currently no known Docker builds of Ocularr. If you
-              maintain one, <a href="#support">get in touch</a>.
-            </p>
-          </Note>
-          <p>These steps apply to any Ocularr image.</p>
-        </>
+        <Note kind="warning" title="No Docker images">
+          <p>
+            A Docker image is required to run Ocularr in Docker. We don&apos;t
+            publish Docker images and have no plans to do so.
+          </p>
+          <p>Nevertheless, here&apos;s how to set one up.</p>
+        </Note>
       }
     >
       <Steps>

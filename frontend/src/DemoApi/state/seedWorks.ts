@@ -1,3 +1,4 @@
+import { DAY } from '../constants';
 import { DemoSeries, SeriesData } from '../DemoTypes';
 import { PROFILE_IDS } from '../qualities/profiles';
 import { applyLayout, collectionsOf, coveredIds } from './editions';
@@ -38,8 +39,16 @@ export function seedSeriesWorks(
     ...seriesData.works.map((e) => e.volumeNumber ?? 0),
     1
   );
+  const week = 7 * DAY;
+  const shift = seriesData.rollingDatesFrom
+    ? Math.floor((now - Date.parse(seriesData.rollingDatesFrom)) / week) * week
+    : 0;
   const works: SeriesData['works'] = seriesData.works.map((e) => ({
     ...e,
+    releaseDateUtc:
+      shift && e.releaseDateUtc
+        ? new Date(Date.parse(e.releaseDateUtc) + shift).toISOString()
+        : e.releaseDateUtc,
   }));
   applyLayout(series, works);
   const extra =

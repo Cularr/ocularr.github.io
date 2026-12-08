@@ -34,9 +34,9 @@ function Hero({ selection, demoRequest }: HeroProps) {
           <div className={styles.side}>
             <p className={styles.lede}>
               It watches Usenet and BitTorrent RSS feeds for new chapters and
-              issues of the series you follow, grabs them, sorts them and
-              renames them. When a better release comes along, it upgrades the
-              file you already have. Bring your own reader.
+              issues of the series you follow, queues them up, then sorts and
+              renames them once they arrive. When a better release comes along,
+              it upgrades the file you already have. Bring your own reader.
             </p>
             <div className={styles.actions}>
               <a
@@ -59,8 +59,7 @@ function Hero({ selection, demoRequest }: HeroProps) {
             </div>
             <p className={styles.facts}>
               Free and open source under GPL-3.0. A fork of Sonarr for manga and
-              comics. Runs on Windows, macOS, Linux, Docker and most NAS
-              devices.
+              comics. A working computer is recommended.
             </p>
             <div className={styles.notice}>
               <TriangleAlert
@@ -77,7 +76,7 @@ function Hero({ selection, demoRequest }: HeroProps) {
                   <a href="https://github.com/cularr/ocularr/issues">
                     report manga issues on GitHub
                   </a>
-                  .
+                  . Ah, wait...
                 </span>
               </div>
             </div>
@@ -88,8 +87,7 @@ function Hero({ selection, demoRequest }: HeroProps) {
           <DemoFrame request={demoRequest} />
           <p className={styles.caption}>
             <strong>Try it here.</strong> This is the Ocularr interface, running
-            in your browser with a sample library. Open a series, search for a
-            chapter, grab a release and watch it download and import.
+            in your browser with a sample library.
           </p>
         </div>
       </div>

@@ -45,6 +45,7 @@ export interface SeriesWork {
 
 export interface SeriesData {
   extraMonitoredCollectionId?: string;
+  rollingDatesFrom?: string;
   seriesType: string;
   foreignSeriesId: string;
   metadata: JsonObject;
