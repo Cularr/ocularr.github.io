@@ -185,3 +185,17 @@ export function browserLanguage(tags: readonly string[]) {
 
   return 1;
 }
+
+export function languageName(tag: string | undefined) {
+  const [code = '', region] = (tag ?? '').toLowerCase().split('-');
+  const matches = Object.entries(ISO_CODES).filter(
+    ([, [entryCode]]) => entryCode === code
+  );
+  const match =
+    region === undefined
+      ? matches[0]
+      : matches.find(([, [, country]]) => country === region) ??
+        matches.find(([, [, country]]) => !country);
+
+  return LANGUAGES.find(([id]) => id === Number(match?.[0]))?.[1] ?? '';
+}

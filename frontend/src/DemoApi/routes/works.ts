@@ -1,8 +1,8 @@
 import { filePreviews } from '../operations/filePreviews';
 import { deleteWorkFile } from '../operations/series';
-import { updateWorkFile } from '../operations/workFiles';
+import { moveToEdition, updateWorkFile } from '../operations/workFiles';
 import { workFileResource, workResource } from '../resources/work';
-import { coveredIds } from '../state/editions';
+import { toggledIds } from '../state/editions';
 import {
   filterValues,
   findSeries,
@@ -33,11 +33,10 @@ function setMonitored(
     const affected = new Set(selected.map((e) => e.id));
 
     if (includeBoundWorks) {
-      const roots = selected
-        .filter((e) => BOUND_KINDS.has(e.kind))
-        .map((e) => e.id);
-
-      coveredIds(seriesWorks, roots).forEach((id) => affected.add(id));
+      toggledIds(
+        seriesWorks,
+        selected.filter((e) => BOUND_KINDS.has(e.kind))
+      ).forEach((id) => affected.add(id));
     }
 
     seriesWorks
@@ -178,6 +177,22 @@ export const workRoutes: Route[] = [
   },
   {
     method: 'PUT',
+    pattern: /^\/workfile\/edition$/,
+    status: 204,
+    handler: (db, request) => {
+      const body = objectBody(request);
+
+      moveToEdition(
+        db,
+        idsFrom(body, 'workFileIds'),
+        Number(body.collectionId)
+      );
+
+      return {};
+    },
+  },
+  {
+    method: 'PUT',
     pattern: /^\/workfile\/(\d+)$/,
     status: 202,
     handler: (db, request, [id]) =>
@@ -211,6 +226,8 @@ export const workRoutes: Route[] = [
       const end = Date.parse(request.query.get('end') ?? '');
       const includeUnmonitored =
         request.query.get('includeUnmonitored') === 'true';
+      const includeAllEditions =
+        request.query.get('includeAllEditions') === 'true';
       const includeSpecials = request.query.get('includeSpecials') !== 'false';
       const tags = filterValues(request.query, 'tags').map((tag) =>
         /^\d+$/.test(tag)
@@ -218,20 +235,31 @@ export const workRoutes: Route[] = [
           : Number(db.collections.tag.find((item) => item.label === tag)?.id)
       );
 
+      const magazineYearIds = new Set(
+        db.works
+          .filter((e) => e.kind === 'magazine')
+          .flatMap((e) => e.parentWorkIds)
+      );
+
       return db.works
         .filter((e) => {
           const time = Date.parse(e.releaseDateUtc);
 
           return (
-            e.inEdition &&
+            (e.kind !== 'volume' || !magazineYearIds.has(e.id)) &&
+            (includeAllEditions || e.inEdition || isMonitored(e)) &&
             (includeSpecials || e.countType !== 'extra') &&
             !Number.isNaN(time) &&
             (Number.isNaN(start) || time >= start) &&
             (Number.isNaN(end) || time <= end) &&
-            (includeUnmonitored || isMonitored(db, e)) &&
+            (includeUnmonitored ||
+              (includeAllEditions ? e.monitored : isMonitored(e))) &&
             matchesSeriesTags(findSeries(db, e.seriesId), tags)
           );
         })
+        .sort(
+          (a, b) => Date.parse(a.releaseDateUtc) - Date.parse(b.releaseDateUtc)
+        )
         .map((e) => workResource(db, e, true, true));
     },
   },

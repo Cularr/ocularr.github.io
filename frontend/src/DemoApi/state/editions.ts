@@ -1,45 +1,74 @@
-import { DemoSeries, JsonObject, SeriesData } from '../DemoTypes';
+import { DemoSeries, DemoWork, JsonObject, SeriesData } from '../DemoTypes';
+import { DemoDb } from './store';
 
-type Collection = JsonObject & { id: number; kind: string; workIds: number[] };
+export type Collection = JsonObject & {
+  id: number;
+  kind: string;
+  workIds: number[];
+  language?: string;
+  medium?: string;
+  editionName?: string;
+  monitored?: boolean;
+};
+type Ordering = 'hierarchical' | 'sequential' | 'chronological';
 type LayoutWork = SeriesData['works'][number];
 
 export function collectionsOf(metadata: JsonObject) {
   return metadata.collections as Collection[];
 }
 
-export function orderingFor(kind: string) {
+export function selectedCollection(series: DemoSeries) {
+  return collectionsOf(series.metadata).find(
+    (c) => c.id === series.metadata.selectedCollectionId
+  );
+}
+
+export function isSeriesMonitored(series: DemoSeries) {
+  return !!selectedCollection(series)?.monitored;
+}
+
+export function orderingFor(kind: string): Ordering {
   if (kind === 'chapter') return 'sequential';
   if (kind === 'magazine') return 'chronological';
   return 'hierarchical';
 }
 
-export function defaultEdition(seriesData: SeriesData) {
-  let ordering: 'hierarchical' | 'sequential' | 'chronological' =
-    'hierarchical';
-
-  if (
-    ['manhwa', 'manhua', 'comic', 'doujinshi', 'oneShot'].includes(
-      seriesData.seriesType
-    )
-  ) {
-    ordering = 'sequential';
-  } else if (seriesData.seriesType === 'magazine') {
-    ordering = 'chronological';
-  }
-
-  const kind = {
-    sequential: 'chapter',
-    chronological: 'magazine',
-    hierarchical: 'volume',
-  }[ordering];
-  const collections = collectionsOf(seriesData.metadata);
-  const matching = collections.filter((c) => c.kind === kind);
-  const candidates = [...(matching.length ? matching : collections)].sort(
+function pickEdition(collections: Collection[]) {
+  const candidates = [...collections].sort(
     (a, b) => b.workIds.length - a.workIds.length || a.id - b.id
   );
+
   // The seeded quality profiles have no scored language formats.
-  const selected = candidates.find((c) => c.language === 'en') ?? candidates[0];
+  return candidates.find((c) => c.language === 'en') ?? candidates[0];
+}
+
+function defaultOrdering({ seriesType }: SeriesData): Ordering {
+  if (
+    ['manhwa', 'manhua', 'comic', 'doujinshi', 'oneShot'].includes(seriesType)
+  ) {
+    return 'sequential';
+  }
+
+  return seriesType === 'magazine' ? 'chronological' : 'hierarchical';
+}
+
+export function defaultEdition(seriesData: SeriesData, requested?: Ordering) {
+  const ordering = requested ?? defaultOrdering(seriesData);
+  const collections = collectionsOf(seriesData.metadata);
+  const matching = collections.filter((c) => orderingFor(c.kind) === ordering);
+  const selected = pickEdition(matching.length ? matching : collections);
+
   return { ordering, selectedCollectionId: selected?.id };
+}
+
+export function editionForOrdering(series: DemoSeries, ordering: unknown) {
+  const matching = collectionsOf(series.metadata).filter(
+    (c) => orderingFor(c.kind) === ordering
+  );
+
+  return matching.some((c) => c.id === series.metadata.selectedCollectionId)
+    ? undefined
+    : pickEdition(matching);
 }
 
 export function coveredIds(works: LayoutWork[], roots: number[]) {
@@ -68,9 +97,24 @@ export function coveredIds(works: LayoutWork[], roots: number[]) {
   return covered;
 }
 
+export function toggledIds(works: DemoWork[], parents: DemoWork[]) {
+  const ids = coveredIds(
+    works,
+    parents.filter((work) => work.inEdition).map((work) => work.id)
+  );
+
+  parents.filter((work) => !work.inEdition).forEach((work) => ids.add(work.id));
+
+  return ids;
+}
+
 export function applyLayout(series: DemoSeries, works: LayoutWork[]) {
-  const selected = collectionsOf(series.metadata).find(
-    (c) => c.id === series.metadata.selectedCollectionId
+  const selected = selectedCollection(series);
+  const monitored = coveredIds(
+    works,
+    collectionsOf(series.metadata)
+      .filter((c) => c.monitored)
+      .flatMap((c) => c.workIds)
   );
   const members = selected?.workIds ?? [];
   const positions = new Map(members.map((id, index) => [id, index + 1]));
@@ -89,6 +133,7 @@ export function applyLayout(series: DemoSeries, works: LayoutWork[]) {
     const rank = (ranks.get(kind) ?? 0) + 1;
     ranks.set(kind, rank);
     work.inEdition = !members.length || covered.has(work.id);
+    work.inMonitoredEdition = monitored.has(work.id);
     work.absoluteNumber = positions.get(work.id) ?? rank;
     let volumeNumber: number | null = null;
 
@@ -122,4 +167,117 @@ export function applyLayout(series: DemoSeries, works: LayoutWork[]) {
 
     work.volumeNumber = volumeNumber;
   }
+}
+
+export function editionGroups<T extends LayoutWork>(
+  series: DemoSeries,
+  works: T[]
+) {
+  const hidden = collectionsOf(series.metadata).filter(
+    (c) => c.id !== series.metadata.selectedCollectionId && c.workIds.length > 0
+  );
+
+  return [
+    works.filter((work) => work.inEdition),
+    ...hidden.map((collection) => {
+      const covered = coveredIds(works, collection.workIds);
+
+      return works.filter(
+        (work) =>
+          covered.has(work.id) &&
+          !work.inEdition &&
+          (work.kind === 'volume' || work.kind === 'magazine')
+      );
+    }),
+  ];
+}
+
+export function setEditionsMonitored(
+  db: DemoDb,
+  series: DemoSeries,
+  collectionIds: number[],
+  monitored: boolean
+) {
+  collectionsOf(series.metadata)
+    .filter((c) => collectionIds.includes(c.id))
+    .forEach((c) => {
+      c.monitored = monitored;
+    });
+  applyLayout(
+    series,
+    db.works.filter((work) => work.seriesId === series.id)
+  );
+}
+
+export function setSelectedEditionMonitored(
+  db: DemoDb,
+  series: DemoSeries,
+  monitored: boolean
+) {
+  const selected = selectedCollection(series);
+
+  if (selected) {
+    setEditionsMonitored(db, series, [selected.id], monitored);
+  }
+}
+
+export function unmonitorHiddenEditions(db: DemoDb, series: DemoSeries) {
+  const hidden = collectionsOf(series.metadata).filter(
+    (c) => c.id !== series.metadata.selectedCollectionId
+  );
+
+  setEditionsMonitored(
+    db,
+    series,
+    hidden.map((c) => c.id),
+    false
+  );
+}
+
+export function selectEdition(
+  db: DemoDb,
+  series: DemoSeries,
+  collection: Collection
+) {
+  const previous = selectedCollection(series);
+  const othersMonitored = collectionsOf(series.metadata).some(
+    (c) => c.monitored && c !== previous
+  );
+
+  if (previous?.monitored && !othersMonitored) {
+    previous.monitored = false;
+    collection.monitored = true;
+  }
+
+  series.metadata.selectedCollectionId = collection.id;
+  series.metadata.ordering = orderingFor(collection.kind);
+  applyLayout(
+    series,
+    db.works.filter((work) => work.seriesId === series.id)
+  );
+}
+
+export function findCounterpart(
+  works: DemoWork[],
+  volume: DemoWork,
+  collection: Collection
+) {
+  const targets = works.filter(
+    (work) => work.kind === 'volume' && collection.workIds.includes(work.id)
+  );
+  const childrenOf = ({ id }: DemoWork) =>
+    works
+      .filter((work) => work.parentWorkIds.includes(id))
+      .map((work) => work.id)
+      .sort((a, b) => a - b)
+      .join();
+  const numberOf = ({ number, numberLabel }: DemoWork) =>
+    Number(numberLabel?.trim() || number);
+  const children = childrenOf(volume);
+
+  return (
+    targets.find((target) => target.id === volume.id) ??
+    targets.find((target) => children && childrenOf(target) === children) ??
+    targets.find((target) => numberOf(target) === numberOf(volume))
+  );
 }

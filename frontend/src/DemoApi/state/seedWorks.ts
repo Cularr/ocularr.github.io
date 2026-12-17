@@ -1,7 +1,12 @@
 import { DAY } from '../constants';
 import { DemoSeries, SeriesData } from '../DemoTypes';
 import { PROFILE_IDS } from '../qualities/profiles';
-import { applyLayout, collectionsOf, coveredIds } from './editions';
+import {
+  applyLayout,
+  collectionsOf,
+  coveredIds,
+  editionGroups,
+} from './editions';
 import { qualitySize, RELEASE_GROUPS } from './releaseFactory';
 import { DemoDb, nextId } from './store';
 
@@ -50,7 +55,6 @@ export function seedSeriesWorks(
         ? new Date(Date.parse(e.releaseDateUtc) + shift).toISOString()
         : e.releaseDateUtc,
   }));
-  applyLayout(series, works);
   const extra =
     withFiles &&
     seriesData.extraMonitoredCollectionId &&
@@ -61,13 +65,25 @@ export function seedSeriesWorks(
     ? coveredIds(works, extra.workIds)
     : new Set<number>();
 
+  if (extra) {
+    extra.monitored = true;
+  }
+
+  applyLayout(series, works);
+
+  const editionWorks = new Set(editionGroups(series, works).flat());
+
   works.forEach((source) => {
     const volumeNumber = source.volumeNumber ?? 0;
     const date = new Date(source.releaseDateUtc);
     const monitored =
-      (!!source.inEdition || additional.has(source.id)) &&
+      (editionWorks.has(source) || additional.has(source.id)) &&
       source.countType !== 'extra';
-    const hasFile = monitored && withFiles && date.getTime() < now;
+    const hasFile =
+      monitored &&
+      (source.inEdition || additional.has(source.id)) &&
+      withFiles &&
+      date.getTime() < now;
     const id = source.id;
     const quality = qualityFor(seriesData, volumeNumber, lastVolume);
     let workFileId = 0;

@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="604 -4 740 740" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="shape-face" d="M745 305C745 398 750 457 766 505C775 533 789 561 803 586C837 638 906 674 964 695Q974 699 985 695C1047 673 1109 638 1147 587C1163 562 1176 533 1187 505C1201 466 1205 398 1205 310Q1200 95 975 91Q759 91 745 305Z"/>
+    <path id="shape-eye-left" d="M782 393C787 347 863 309 916 374C921 398 922 438 910 448Q908 451 904 452C895 451.5 889 451.1 880 452.1C868 453.6 858 453.5 845 456C828 454 813 445 803 433Q779 404 782 393Z"/>
+    <path id="shape-eye-right" d="M1048 368C1090 315 1175 348 1175 398Q1173 407 1163 426C1152 442 1134 458 1110 462C1098 458.8 1089 458.6 1079 455.8C1071 454 1063 454.1 1057 452C1033 447 1036 402 1048 368Z"/>
+    <path id="shape-iris-left" d="M845 456C803 433 815 356 865 356C912 356 924 414 898 452L889 465H845Z"/>
+    <path id="shape-iris-right" d="M1060 453C1036 417 1059 356 1098 358C1147 360 1154 424 1110 462L1086 468Z"/>
+    <path id="shape-stars" d="M857 350L871 350C874 389 878 399 916 396L916 414C882 408 873 423 876 460L861 460C859 423 852 412 815 420L815 403C854 399 856 387 857 350ZM1094 351L1110 353C1106 391 1097 410 1142 405L1139 421C1106 415 1098 424 1093 464L1080 461C1087 424 1080 416 1046 419L1047 400C1091 406 1092 385 1094 351Z"/>
+    <clipPath id="clip-face">
+      <use xlink:href="#shape-face"/>
+    </clipPath>
+    <clipPath id="clip-side-locks">
+      <use xlink:href="#side-lock-left"/>
+      <use xlink:href="#side-lock-right"/>
+    </clipPath>
+    <clipPath id="clip-eyes">
+      <use xlink:href="#shape-eye-left"/>
+      <use xlink:href="#shape-eye-right"/>
+    </clipPath>
+    <clipPath id="clip-irises">
+      <use xlink:href="#shape-iris-left"/>
+      <use xlink:href="#shape-iris-right"/>
+    </clipPath>
+    <linearGradient id="gradient-crown" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="310">
+      <stop stop-color="#2b4d54"/>
+      <stop offset=".45" stop-color="#21424a"/>
+      <stop offset=".7" stop-color="#1c3841"/>
+      <stop offset="1" stop-color="#15242e"/>
+    </linearGradient>
+    <linearGradient id="gradient-side-locks" gradientUnits="userSpaceOnUse" x1="0" y1="103" x2="0" y2="525">
+      <stop stop-color="#284c51"/>
+      <stop offset=".32" stop-color="#24494d"/>
+      <stop offset=".79" stop-color="#244047"/>
+      <stop offset=".9" stop-color="#28343f"/>
+      <stop offset="1" stop-color="#30313c"/>
+      <stop offset="1" stop-color="#353039"/>
+    </linearGradient>
+    <linearGradient id="gradient-bangs" x2="0" y2="1">
+      <stop stop-color="#1b343d"/>
+      <stop offset=".36" stop-color="#192630"/>
+      <stop offset=".72" stop-color="#1c242e"/>
+      <stop offset="1" stop-color="#28232f"/>
+    </linearGradient>
+    <linearGradient id="gradient-lock-shadow" gradientUnits="userSpaceOnUse" x1="0" y1="358" x2="0" y2="522">
+      <stop stop-color="#15242d"/>
+      <stop offset=".65" stop-color="#202935"/>
+      <stop offset=".82" stop-color="#262833"/>
+      <stop offset="1" stop-color="#292b36"/>
+    </linearGradient>
+    <linearGradient id="gradient-temple-highlight" x2="0" y2="1">
+      <stop stop-color="#51817e"/>
+      <stop offset=".82" stop-color="#497774"/>
+      <stop offset=".94" stop-color="#497774"/>
+      <stop offset=".97" stop-color="#497774" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#497774" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gradient-hair-highlight" x2="0" y2="1">
+      <stop stop-color="#51817e"/>
+      <stop offset="1" stop-color="#4f7f78"/>
+    </linearGradient>
+    <linearGradient id="gradient-neck" x2="0" y2="1">
+      <stop stop-color="#77463f"/>
+      <stop offset=".38" stop-color="#b78076"/>
+      <stop offset=".65" stop-color="#ab766c"/>
+      <stop offset="1" stop-color="#a6736a"/>
+    </linearGradient>
+    <linearGradient id="gradient-lashes" x2="0" y2="1">
+      <stop stop-color="#704c4d"/>
+      <stop offset=".53" stop-color="#422e39"/>
+      <stop offset="1" stop-color="#785550"/>
+    </linearGradient>
+    <linearGradient id="gradient-iris" x2="0" y2="1">
+      <stop stop-color="#463351"/>
+      <stop offset=".33" stop-color="#624b72"/>
+      <stop offset=".72" stop-color="#634b70"/>
+      <stop offset="1" stop-color="#795b74"/>
+    </linearGradient>
+    <linearGradient id="gradient-star-light" x2="0" y2="1">
+      <stop stop-color="#ffed78"/>
+      <stop offset=".45" stop-color="#fff5a8"/>
+      <stop offset=".6" stop-color="#fff4a5"/>
+      <stop offset="1" stop-color="#ffef82"/>
+    </linearGradient>
+    <linearGradient id="gradient-cat-ear-rim" x2=".3" y2="1">
+      <stop stop-color="#284b53"/>
+      <stop offset="1" stop-color="#1c3841"/>
+    </linearGradient>
+    <linearGradient id="gradient-cat-ear-right" x2="1" y2=".4">
+      <stop stop-color="#101f29"/>
+      <stop offset="1" stop-color="#192f39"/>
+    </linearGradient>
+    <linearGradient id="gradient-ear-skin" x2=".22" y2="1">
+      <stop stop-color="#d7ad9b"/>
+      <stop offset=".4" stop-color="#e8bfa9"/>
+      <stop offset=".7" stop-color="#eac0a7"/>
+      <stop offset="1" stop-color="#eac3ae"/>
+    </linearGradient>
+    <linearGradient id="gradient-ear-fold" x2=".15" y2="1">
+      <stop stop-color="#bc8077"/>
+      <stop offset=".56" stop-color="#ae726a"/>
+      <stop offset="1" stop-color="#c38c7f"/>
+    </linearGradient>
+    <linearGradient id="gradient-collar" x2="0" y2="1">
+      <stop stop-color="#77778b"/>
+      <stop offset="1" stop-color="#81869d"/>
+    </linearGradient>
+    <radialGradient id="gradient-face" cy="55%" r="52%">
+      <stop stop-color="#fad3be"/>
+      <stop offset=".7" stop-color="#f9d2bd"/>
+      <stop offset=".94" stop-color="#edc6b1"/>
+      <stop offset="1" stop-color="#d7a797"/>
+    </radialGradient>
+    <radialGradient id="gradient-eye-white" cy="68%" r="63%">
+      <stop stop-color="#fff2e9"/>
+      <stop offset=".74" stop-color="#ede5e1"/>
+      <stop offset="1" stop-color="#d3c5c8"/>
+    </radialGradient>
+    <radialGradient id="gradient-face-shadow">
+      <stop stop-color="#995747" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#995747" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gradient-cat-ear-left" cx=".03" cy=".04" r=".73">
+      <stop stop-color="#1a343e"/>
+      <stop offset=".44" stop-color="#172932"/>
+      <stop offset="1" stop-color="#162630"/>
+    </radialGradient>
+    <filter id="blur-face-shading" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blur-lock-shadow" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.85"/>
+    </filter>
+    <filter id="blur-star-glow" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+  <g id="cat-ears" inkscape:label="Cat ears" inkscape:groupmode="layer">
+    <g id="cat-ear-left" inkscape:label="Cat ear left" stroke="#151f2a" stroke-width="2.2">
+      <path id="cat-ear-left-rim" inkscape:label="Cat ear left rim" fill="url(#gradient-cat-ear-rim)" d="M822 71C769 59 684 56 651 17C639 1 635 -8 630 8Q625 28 637 51L624 39Q625 49 631 62L622 62L626 76L614 83L627 95L618 109L637 120C643 174 654 254 689 280Z"/>
+      <path id="cat-ear-left-interior" inkscape:label="Cat ear left interior" fill="url(#gradient-cat-ear-left)" stroke="none" d="M662 51Q662 47 666 49C691 58 698 88 763 110L695 253C653 206 654 124 662 51Z"/>
+      <path id="cat-ear-left-tuft" inkscape:label="Cat ear left tuft" fill="#355a60" stroke-width="1.5" d="M763 111Q742 105 728 97L728 106L713 109L711 120L698 122L711 137L696 158L709 156L703 167L730 166Z"/>
+    </g>
+    <g id="cat-ear-right" inkscape:label="Cat ear right" stroke="#151f2a" stroke-width="2.2">
+      <path id="cat-ear-right-rim" inkscape:label="Cat ear right rim" fill="url(#gradient-cat-ear-rim)" d="M1138 83C1199 64 1266 53 1282 29Q1288 21 1294 3C1299 -10 1313 3 1309 36L1326 24L1319 55L1334 65L1317 77L1326 82L1316 88L1322 102L1313 102Q1297 226 1254 278Z"/>
+      <path id="cat-ear-right-interior" inkscape:label="Cat ear right interior" fill="url(#gradient-cat-ear-right)" stroke="none" d="M1187 124C1218 94 1250 87 1287 56Q1294 51 1292 76C1289 146 1274 211 1249 247Z"/>
+      <path id="cat-ear-right-tuft" inkscape:label="Cat ear right tuft" fill="#34575d" stroke-width="1.5" d="M1187 123Q1202 107 1226 95L1226 110L1239 111L1232 126L1245 135L1237 142L1249 162L1237 159L1242 184L1233 178L1234 192Z"/>
+    </g>
+  </g>
+  <g id="rear-hair" inkscape:label="Rear hair" inkscape:groupmode="layer">
+    <g id="rear-hair-left" inkscape:label="Rear hair left">
+      <path fill="#16232d" stroke="#191925" stroke-width="3" d="M719 185C679 251 676 368 711 461Q726 651 739 750H849L856 617Z"/>
+      <path fill="#203f47" d="M727 615Q757 692 810 724L813 673Q821 713 837 748H741Z"/>
+      <path fill="#121c28" d="M809 741L813 673L813 743ZM760 730L764 741H762Z"/>
+    </g>
+    <g id="rear-hair-right" inkscape:label="Rear hair right">
+      <path fill="#16232d" stroke="#191925" stroke-width="3" d="M1228 185C1259 251 1266 367 1230 455Q1223 648 1207 750H1090L1086 619Z"/>
+      <path fill="#203f47" d="M1218 609C1205 651 1180 661 1165 689Q1144 719 1119 742L1206 746Q1213 673 1218 609Z"/>
+      <path fill="#142431" d="M1164 743Q1168 703 1177 673L1168 743Z"/>
+    </g>
+  </g>
+  <g id="neck-and-collar" inkscape:label="Neck and collar" inkscape:groupmode="layer">
+    <g id="yukata-collar" inkscape:label="Yukata collar">
+      <path fill="url(#gradient-collar)" stroke="#463c4c" stroke-width="1.8" d="M854 743C865 730 878 717 885 711Q888 708 895 709L896 744ZM1054 710Q1064 709 1070 714L1095 738V744H1054Z"/>
+      <path fill="#49465c" d="M882 721Q883 717 884 721Q884 731 888 740L884 740Q882 732 882 721ZM1070 727Q1072 725 1071 729L1063 740H1059Z"/>
+    </g>
+    <path id="neck" inkscape:label="Neck" fill="url(#gradient-neck)" stroke="#73473f" stroke-width="2" d="M888 631Q895 683 892.6 747L1058 747Q1055 686 1061 631Z"/>
+  </g>
+  <g id="human-ears" inkscape:label="Human ears" inkscape:groupmode="layer" stroke="#82554c" stroke-width="1.45">
+    <g id="ear-left" inkscape:label="Ear left">
+      <path fill="url(#gradient-ear-skin)" d="M754 463C742 451 723 437 717 439C709 443 705 466 707 491C707 509 714 519 725 531L758 572Q772 589 806 588Z"/>
+      <g id="ear-folds-left" inkscape:label="Ear folds left" stroke="#74463f" stroke-width="1.85">
+        <path fill="#ce9c8b" stroke="none" d="M718 489Q741 486 745 514L763 495L739 471Z"/>
+        <path fill="url(#gradient-ear-fold)" stroke="none" d="M716 489C714.5 462 722 454 742 474L745 478Q743 494 734 492Q722 488 716 489Z"/>
+        <path fill="none" d="M717 503C712 466 720 451 742 474M724 489Q743 497 743 483L743 476"/>
+        <path fill="url(#gradient-ear-fold)" d="M755 485Q753 498 746 503Q740 508 735 524Q743 548 753 553Q769 551 787 551L775 504Z"/>
+        <path fill="none" d="M730 517Q733 521 736 526M754 493Q747 504 751 510Q757 516 775 522"/>
+      </g>
+    </g>
+    <g id="ear-right" inkscape:label="Ear right">
+      <path fill="url(#gradient-ear-skin)" d="M1195 457C1206 441 1221 431 1229 442C1237 452 1244 489 1238 501Q1217 537 1191 572Q1176 587 1144 589Z"/>
+      <g id="ear-folds-right" inkscape:label="Ear folds right" stroke="#74463f" stroke-width="1.85">
+        <path fill="#cc9c8d" stroke="none" d="M1199 466L1226 477Q1210 483 1212 505L1197 488Z"/>
+        <path fill="url(#gradient-ear-fold)" stroke="none" d="M1203 464C1221 449 1225 451 1228 479Q1211 484 1205 466Z"/>
+        <path fill="none" d="M1203 464C1224 446 1227 452 1230 495M1205 466Q1211 482 1223 480"/>
+        <path fill="url(#gradient-ear-fold)" stroke="none" d="M1202 480Q1214 480 1213 500Q1220 511 1214 521L1195 547Q1192 550 1188 549L1164 549L1187 490Z"/>
+        <path fill="none" d="M1203 480Q1214 481 1213 504M1214 519L1195 546Q1192 551 1187 549Q1176 548 1163 550M1194 499C1203 509 1203 515 1187 524"/>
+      </g>
+    </g>
+  </g>
+  <g id="face" inkscape:label="Face" inkscape:groupmode="layer">
+    <use id="face-base" inkscape:label="Face base" fill="url(#gradient-face)" stroke="#976657" stroke-width="2" xlink:href="#shape-face"/>
+    <path id="bangs-cast-shadow" inkscape:label="Bangs cast shadow" fill="#af766b" opacity=".8" d="M758 348Q844 282 976 279L981 218L987 278Q1110 280 1192 348L1189 245L982 120L753 254Z"/>
+    <g id="face-shading" inkscape:label="Face shading">
+      <path fill="none" stroke="#9f6252" stroke-width="20" opacity=".23" filter="url(#blur-face-shading)" d="M773 338Q969 219 1184 338"/>
+      <g id="jaw-shadow" inkscape:label="Jaw shadow" clip-path="url(#clip-face)">
+        <path fill="none" stroke="#9f6252" stroke-width="20" opacity=".18" filter="url(#blur-face-shading)" d="M806 582C860 628 922 678 965 689Q974 693 985 689Q1098 645 1143 583"/>
+      </g>
+      <ellipse fill="url(#gradient-face-shadow)" cx="866" cy="451" rx="66" ry="25"/>
+      <ellipse fill="url(#gradient-face-shadow)" cx="1090" cy="453" rx="59" ry="25"/>
+      <ellipse fill="url(#gradient-face-shadow)" cx="845" cy="347" rx="100" ry="47"/>
+      <ellipse fill="url(#gradient-face-shadow)" cx="1114" cy="347" rx="100" ry="47"/>
+    </g>
+  </g>
+  <g id="eyes" inkscape:label="Eyes" inkscape:groupmode="layer">
+    <g id="eye-interiors" inkscape:label="Eye interiors" clip-path="url(#clip-eyes)">
+      <use xlink:href="#shape-eye-left" fill="url(#gradient-eye-white)"/>
+      <use xlink:href="#shape-eye-right" fill="url(#gradient-eye-white)"/>
+      <path id="upper-lid-shadows" inkscape:label="Upper lid shadows" fill="#a697a2" opacity=".79" d="M780 410C796 362 865 337 922 387L924 332H776ZM1035 388C1082 348 1160 347 1172 417L1189 355L1082 318H1020V388Z"/>
+      <g id="irises" inkscape:label="Irises" clip-path="url(#clip-irises)">
+        <path id="iris-fill" inkscape:label="Iris fill" fill="url(#gradient-iris)" d="M810 355H1145V466H810Z"/>
+        <use id="star-glow" inkscape:label="Star glow" xlink:href="#shape-stars" fill="#ffed87" stroke="#ffeb82" stroke-width="3" opacity=".57" filter="url(#blur-star-glow)"/>
+        <use id="star-pupils" inkscape:label="Star pupils" xlink:href="#shape-stars" fill="url(#gradient-star-light)"/>
+        <g id="iris-outlines" inkscape:label="Iris outlines" fill="none" stroke="#422e47" stroke-opacity=".42" stroke-width="2.4">
+          <use xlink:href="#shape-iris-left"/>
+          <use xlink:href="#shape-iris-right"/>
+        </g>
+      </g>
+      <path id="lower-eyelids" inkscape:label="Lower eyelids" fill="#886268" d="M904 452C895 451.5 889 451.1 880 452.1C868 453.6 858 453.5 845 456C856 452.4 869 452.5 879.6 450.4C888 449 895 449.8 902.8 450.4Q904.6 450.6 904 452ZM1110 462C1098 458.8 1089 458.6 1079 455.8C1071 454 1063 454.1 1057 452Q1056.6 450.3 1058.5 450.5C1066 451.8 1072 451.9 1079.5 453.7C1090 456.6 1102 457.6 1110 462Z"/>
+    </g>
+    <g id="lashes-and-lids" inkscape:label="Lashes and lids">
+      <path id="upper-lashes" inkscape:label="Upper lashes" fill="url(#gradient-lashes)" d="M766 371C789 344 807 331 845 332C886 332 909 352 923.2 380.95C923.8 382.2 922.6 382.8 921.7 381.7C894 350 859 338 825 350C786 363 772 393 801.8 431.6Q804 435 800.7 432.1L775 402ZM1189 370C1169 343 1140 329 1111 331C1076 333 1054 352 1035.8 379.05C1035 380.3 1036.15 380.95 1037.25 380.05C1067 355 1095 341 1125 348C1155 354 1180 383 1164 424Q1162 428 1165.6 424.9L1185 402Z"/>
+      <path id="lower-lashes" inkscape:label="Lower lashes" fill="none" stroke="#986e65" stroke-width="2.3" d="M824 450l-2.5 2.3M836 453l-1 2.2M1122 461l1.2 3M1130 457l1.4 2.7"/>
+      <path id="eyelid-creases" inkscape:label="Eyelid creases" fill="#996c61" d="M865 315Q901 324 923 349Q900 328 865 315M1035 354Q1064 322 1097 317Q1065 326 1035 354"/>
+    </g>
+  </g>
+  <g id="facial-details" inkscape:label="Facial details" inkscape:groupmode="layer">
+    <g id="eyebrows" inkscape:label="Eyebrows">
+      <path id="brow-arches" inkscape:label="Brow arches" fill="#895a54" d="M870 277C888 288 908 296 923 299C930 300.5 935 301 939 298.6Q941 297.5 940 299.5C936 304 932 308 925 306C907 300 886 289 870 277ZM940 304C943 301 947 296 948.5 292.5Q950 290 949.5 293.5C948 299 944 303 941 305Q939 306 940 304ZM1017.5 296Q1016 293 1019 295C1023 298.5 1026 298.5 1032 297C1047 294 1064 288 1080 276C1066 288 1047 302 1032 303C1026 304 1021 301 1017.5 296Z"/>
+      <path id="brow-highlights" inkscape:label="Brow highlights" fill="#ae8179" opacity=".58" d="M899 293Q928 304 935 301Q928 308 899 293M1024 299Q1031 300 1051 293Q1031 304 1024 299"/>
+      <path id="brow-shading" inkscape:label="Brow shading" fill="#d9a395" d="M904 304Q902 301 906 302C921 306 929 313 928 327Q928 330 925 329L918 328Q915 328 914 325Q910 314 904 304ZM1053 300Q1057 299 1055 303C1049 316 1043 323 1032 327Q1029 328 1030 325C1032 308 1036 304 1053 300Z"/>
+      <path id="brow-creases" inkscape:label="Brow creases" fill="#a36a60" d="M913 311Q911 308 914 310Q921 317 924 324Q925 326 923 324Q917 317 913 311ZM1033 323Q1038 316 1042 312Q1045 310 1043 314Q1039 320 1034 325Q1031 327 1033 323Z"/>
+    </g>
+    <g id="cheek-marks" inkscape:label="Cheek marks" fill="none" stroke="#e99584" stroke-width="2.2" opacity=".64">
+      <path d="M817 469Q804 481 797 492M832 471Q825 479 820 492M846 475L840 489M861 477L862 485"/>
+      <path d="M1082 477Q1076 487 1073 498M1094 478L1093 495M1116 477Q1121 487 1123 498M1134 478Q1142 485 1147 496"/>
+    </g>
+    <g id="freckles" inkscape:label="Freckles" fill="#bd8674" opacity=".54">
+      <circle cx="939" cy="458" r="1.7"/>
+      <circle cx="950" cy="444" r="1.5"/>
+      <circle cx="950" cy="460" r="2"/>
+      <circle cx="963" cy="442" r="1.8"/>
+      <circle cx="965" cy="452" r="1.5"/>
+      <circle cx="974" cy="434" r="1.9"/>
+      <circle cx="987" cy="449" r="1.9"/>
+      <circle cx="990" cy="437" r="1.5"/>
+      <circle cx="997" cy="459" r="1.6"/>
+      <circle cx="1001" cy="444" r="1.5"/>
+      <circle cx="1010" cy="463" r="1.6"/>
+    </g>
+    <g id="nose" inkscape:label="Nose">
+      <path fill="#e0ad99" d="M969.6 472.6C969.2 468 968.7 461 969.8 457.6C970.6 455.2 974.4 455.5 976 458.4C978.8 463.4 975.7 469 970.9 472.4Q969.7 473.4 969.6 472.6Z"/>
+      <path fill="#a66f5e" d="M969.7 464.8Q970 463 970.9 464.8C971.9 467 971.7 470.2 970.8 472.5Q969.6 474 969.5 472Q969.1 468 969.5 464Z"/>
+    </g>
+    <g id="mouth" inkscape:label="Mouth">
+      <ellipse cx="974" cy="566" rx="43" ry="35" fill="url(#gradient-face-shadow)" opacity=".48"/>
+      <path fill="#fff2ee" opacity=".68" d="M956 569Q961 572 967 574L966 592C966 599 955 599 955.5 592Z"/>
+      <path fill="#99625b" d="M951.5 570.2Q968 560 972 546Q973 543.8 974 546Q980 563 998.4 571.1C999.6 571.6 998.9 573.5 997.7 573Q994 571.5 991 570C981 578 965 579 956 569.5L952.5 571.8C951.4 572.5 950.4 570.9 951.5 570.2Z"/>
+      <path fill="#eb9e96" d="M957.6 568.2Q969 559.8 973 549.2Q978 561.5 989.2 568.9C980 575.9 966 576.5 957.6 568.2Z"/>
+    </g>
+  </g>
+  <g id="front-hair" inkscape:label="Front hair" inkscape:groupmode="layer">
+    <g id="hair-crown" inkscape:label="Hair crown">
+      <path fill="url(#gradient-crown)" d="M687 323C679 146 803 32 976 31C1137 28 1281 173 1252 338L1199 328L1146 210L1075 194L1004 179L990 170L984 151L978 170L966 181L895 189L784 238L750 352Z"/>
+      <path fill="none" stroke="#172631" stroke-width="2.6" d="M687 323C679 146 803 32 976 31C1137 28 1281 173 1252 338"/>
+    </g>
+    <g id="bangs" inkscape:label="Bangs">
+      <path fill="url(#gradient-bangs)" d="M746 344L767 245C783 215 820 190 848 193Q900 153 930 174Q946 159 978 163L985 134L989 162Q1022 158 1052 175Q1075 172 1099 181C1142 187 1178 208 1194 247L1201 337Q1159 308 1115 289Q1116 238 1102 198Q1111 241 1110 287Q1093 280 1071 277Q1067 226 1055 197Q1061 235 1059 276Q1037 271 1016 270L1008 213L1010 270L994 268Q987 222 984 151Q975 192 971 266L928 269L929 190Q920 224 918 271Q890 274 865 280L866 231L859 282L846 285L845 234L841 287L824 294L823 258L820 296Q783 313 746 344Z"/>
+      <g id="bangs-strand-lines" inkscape:label="Bangs strand lines" fill="#211826" opacity=".86">
+        <path d="M819 296Q820 245 829 217Q824 246 824 294L823 267L821 296ZM840 287Q839 212 858 151Q845 209 847 285L845 237L842 287ZM858 282Q858 229 870 185Q865 229 866 280L865 241L860 282Z"/>
+        <path d="M917 271Q918 221 931 174L929 269L928 269L928 198Q920 236 919 271ZM970 266Q974 172 986 136Q986 206 995 268L993 268Q986 210 984 154Q975 198 972 266Z"/>
+        <path d="M1009 270L1006 186L1017 270L1015 270L1009 221L1011 270ZM1058 276Q1059 213 1048 156Q1065 215 1072 277L1070 277Q1065 230 1057 204Q1061 237 1060 276ZM1109 287Q1110 231 1097 176Q1117 228 1116 289L1114 289Q1115 247 1105 210Q1112 248 1111 287Z"/>
+      </g>
+    </g>
+    <g id="temple-panels" inkscape:label="Temple panels">
+      <path fill="#244047" d="M705 197Q717 217 748 225L728 305Q702 271 705 197ZM1200 229Q1221 222 1232 210Q1246 247 1211 300Z"/>
+      <path fill="#294851" d="M705 199Q700 242 699 259L689 307Q687 242 705 199Z"/>
+      <path fill="#162630" d="M705 208Q699 255 705 273L724 304Q701 292 699 255ZM1243 236Q1238 273 1214 305L1248 286Z"/>
+      <path fill="#192e38" d="M706 194Q719 221 741 231L737 249Q717 239 706 194M1230 211Q1217 232 1203 231L1205 246Q1224 234 1230 211"/>
+    </g>
+    <g id="side-locks" inkscape:label="Side locks">
+      <path id="side-lock-left" inkscape:label="Side lock left" fill="url(#gradient-side-locks)" d="M807 103C746.2 153.4 714.2 262 725.85 389C729 423 735 455 743 483Q744 487 749 490C765 505 789 517 809.4 527.55Q812 529 810.55 526.4C768 451 759 268 782 164Z"/>
+      <path id="side-lock-right" inkscape:label="Side lock right" fill="url(#gradient-side-locks)" d="M1132 101C1189.6 149 1229.9 238 1219.94 381.7C1217 421 1210 466 1202 496Q1201 500 1197 502Q1174.5 514.5 1148 520.22Q1145 521 1146.3 518.25C1190 428 1200 264 1156 159Z"/>
+      <g id="side-lock-shadows" inkscape:label="Side lock shadows" clip-path="url(#clip-side-locks)">
+        <path filter="url(#blur-lock-shadow)" fill="url(#gradient-lock-shadow)" d="M728 358C740 411 778 450 793 496L808 526Q762 504 745 485Q731 432 728 358ZM1213 382C1203 419 1167 451 1155 499L1147 519Q1182 511 1201 495Q1212 445 1213 382Z"/>
+      </g>
+    </g>
+    <g id="hair-highlights" inkscape:label="Hair highlights">
+      <path id="crown-highlight" inkscape:label="Crown highlight" fill="url(#gradient-hair-highlight)" d="M706 194C745 94 845 33 976 31C1078 32 1169 81 1213 166L1212 170C1145 75 1054 46 977 45.5C851 46 757 100 713 206Z"/>
+      <g id="temple-highlights" inkscape:label="Temple highlights" fill="url(#gradient-temple-highlight)">
+        <path d="M723.6 344C729 240 759 158 806 105C762 165 735 243 729 352Q728.7 367 727.6 365C727 355 723.3 351 723.6 344Z"/>
+        <path d="M1131 102C1199 155 1220 283 1215 382C1214.8 390 1213 396 1210 400C1213.6 279 1194 168 1131 102Z"/>
+      </g>
+      <path id="bangs-highlights" inkscape:label="Bangs highlights" fill="url(#gradient-hair-highlight)" d="M765 172Q775 148 793 126L789 141Q804 128 815 137Q828 148 867 118Q850 144 841 167C830 126 787 218 771 181L763 192ZM864 158L881 119L884 119ZM879 150L897 116L885 159ZM890 158Q902 116 911 121Q919 111 925 120Q930 128 939 124Q960 117 975 111Q967 127 964 146C944 111 904 177 890 158ZM993 111L1003 119L1013 114Q1021 124 1022 148Q1004 128 998 150ZM1025 119L1029 140L1026 137ZM1036 113L1043 155L1037 143ZM1061 115Q1066 116 1074 166Q1058 143 1061 115ZM1070 121C1103 147 1122 158 1138 143Q1150 134 1170 155L1180 177Q1179 184 1174 187L1168 175L1170 190C1139 199 1103 124 1093 173Z"/>
+    </g>
+    <g id="hair-outlines" inkscape:label="Hair outlines">
+      <path id="side-lock-outlines" inkscape:label="Side lock outlines" fill="#14212c" opacity=".84" d="M810.55 526.4C768 451 759 268 782 164C756 268 765 451 810.55 526.4ZM1146.3 518.25C1190 428 1200 264 1156 159C1204 264 1194 428 1146.3 518.25Z"/>
+      <path id="temple-outlines" inkscape:label="Temple outlines" fill="none" stroke="#17232d" stroke-width="2" opacity=".8" d="M706 208Q694 274 713 342M1243 257Q1248 313 1235 345"/>
+    </g>
+  </g>
+</svg>

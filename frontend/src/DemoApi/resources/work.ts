@@ -50,6 +50,7 @@ export function workFileResource(db: DemoDb, file: DemoWorkFile): JsonObject {
     indexerFlags: 0,
     releaseType: file.releaseType ?? 'singleChapter',
     qualityCutoffNotMet: isCutoffUnmet(db, file),
+    isChapterPart: false,
     mediaInfo: {
       id: 0,
       containerFormat: 'CBZ',
@@ -79,7 +80,7 @@ export function workResource(
     workFiles:
       includeWorkFile && file ? [workFileResource(db, file)] : undefined,
     linkedSeries: [],
-    importedSplitParts: 0,
+    importedChapterParts: 0,
     isPartiallyImported: false,
     hasFile: !!file,
     grabbed: isQueued(db, work.id),

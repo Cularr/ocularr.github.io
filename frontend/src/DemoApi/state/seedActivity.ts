@@ -3,6 +3,7 @@ import { HOUR } from '../constants';
 import { DemoQueueItem, Protocol } from '../DemoTypes';
 import { failItem } from '../simulation/queue';
 import { seriesPath } from './paths';
+import { isMonitored } from './queries';
 import { buildRelease, sceneName } from './releaseFactory';
 import { isPlaceholderTitle } from './seedWorks';
 import { DemoDb, nextId } from './store';
@@ -20,7 +21,7 @@ function latestReleased(db: DemoDb, seriesId: number) {
     .filter(
       (e) =>
         e.seriesId === seriesId &&
-        e.monitored &&
+        isMonitored(e) &&
         Date.parse(e.releaseDateUtc) < now &&
         (!e.title || !isPlaceholderTitle(e.title))
     )

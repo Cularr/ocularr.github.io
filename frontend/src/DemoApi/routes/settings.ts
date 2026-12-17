@@ -1,10 +1,11 @@
 import { renderItem } from '../collections/items';
 import { GLOBAL_DELAY_PROFILE_ORDER } from '../constants';
 import { JsonObject } from '../DemoTypes';
+import { namingExamples } from '../naming';
 import { tagDetails } from '../operations/tags';
 import { specificationSchema } from '../providers/specifications';
 import { defaultQualityProfile } from '../qualities/profiles';
-import { namingExamples, updateSettings } from '../settings';
+import { updateSettings } from '../settings';
 import { DemoDb } from '../state/store';
 import { arrayBody, objectBody, paged, Route } from './request';
 

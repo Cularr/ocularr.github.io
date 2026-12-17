@@ -17,12 +17,10 @@ import fetchSeries from './fetchSeries.mts';
 import finalizeDemo from './finalizeDemo.mts';
 
 const root = path.resolve(import.meta.dirname, '..');
-const ocularrRef = process.env.OCULARR_REF ?? 'develop';
+const ocularrRef =
+  process.env.OCULARR_REF ??
+  readFileSync(path.join(root, '.ocularr-ref'), 'utf8').trim();
 const sibling = path.resolve(root, '../Ocularr');
-const localSource =
-  process.env.OCULARR_SOURCE ??
-  (existsSync(path.join(sibling, '.git')) ? sibling : undefined);
-const ocularrDir = localSource ?? path.join(root, '.cache', 'ocularr');
 const finalDir = path.join(root, 'demo');
 const demoDir = path.join(root, '.demo-build');
 const isWindows = process.platform === 'win32';
@@ -60,13 +58,23 @@ function output(command: string, args: string[], cwd: string) {
     .trim();
 }
 
-function currentCommit() {
+function resolveCommit(ref: string, cwd: string) {
   try {
-    return output('git', ['rev-parse', 'HEAD'], ocularrDir);
+    return output('git', ['rev-parse', ref], cwd);
   } catch {
     return '';
   }
 }
+
+function isAtRef(directory: string) {
+  const commit = resolveCommit('HEAD', directory);
+
+  return commit !== '' && commit === resolveCommit(ocularrRef, directory);
+}
+
+const localSource =
+  process.env.OCULARR_SOURCE ?? (isAtRef(sibling) ? sibling : undefined);
+const ocularrDir = localSource ?? path.join(root, '.cache', 'ocularr');
 
 if (!localSource) {
   mkdirSync(ocularrDir, { recursive: true });
@@ -83,13 +91,11 @@ if (!localSource) {
     ocularrDir
   );
   run('git', ['checkout', '--quiet', '--detach', 'FETCH_HEAD'], ocularrDir);
-} else if (
-  currentCommit() !== output('git', ['rev-parse', ocularrRef], ocularrDir)
-) {
+} else if (!isAtRef(ocularrDir)) {
   throw new Error(`Expected ${ocularrRef} in ${ocularrDir}`);
 }
 
-const ocularrCommit = currentCommit();
+const ocularrCommit = resolveCommit('HEAD', ocularrDir);
 console.log(`Building the demo from Ocularr ${ocularrRef} (${ocularrCommit})`);
 
 const vite = path.join(ocularrDir, 'node_modules/vite/bin/vite.js');

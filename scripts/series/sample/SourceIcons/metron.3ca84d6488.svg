@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Metron">
+  <g id="metron-atom" fill="none" stroke="#4258ff">
+    <g id="metron-orbits">
+      <ellipse id="metron-vertical" cx="128.091" cy="127.994" rx="55.615" ry="120.479" stroke-width="15.017"/>
+      <ellipse id="metron-ascending" cx="128.089" cy="128.065" rx="55.604" ry="120.479" stroke-width="15.018" transform="rotate(63.063 128.089 128.065)"/>
+      <ellipse id="metron-descending" cx="127.907" cy="127.702" rx="55.606" ry="120.477" stroke-width="15.021" transform="rotate(-63.062 127.907 127.702)"/>
+    </g>
+    <circle id="metron-nucleus" cx="127.655" cy="128.192" r="16.750" stroke-width="15.019"/>
+  </g>
+</svg>

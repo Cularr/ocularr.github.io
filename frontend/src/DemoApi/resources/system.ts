@@ -1,6 +1,8 @@
 import { DAY, INSTALLED_VERSION, LATEST_VERSION } from '../constants';
-import { DemoCommand, JsonObject } from '../DemoTypes';
+import { DemoCommand, DemoWork, JsonObject } from '../DemoTypes';
 import { qualityModel } from '../qualities/model';
+import { isSeriesMonitored } from '../state/editions';
+import { isMonitored } from '../state/queries';
 import { DemoDb } from '../state/store';
 import { seriesStatistics } from './series';
 
@@ -92,27 +94,42 @@ export function statisticsResource(db: DemoDb): JsonObject {
   const now = Date.now();
   const files = db.workFiles;
   const sizeOnDisk = files.reduce((total, f) => total + f.size, 0);
+  const issueSeries = new Set(
+    db.series
+      .filter((series) => series.metadata.chapterTerm === 'issue')
+      .map((series) => series.id)
+  );
   const workCounts: Record<string, number> = {};
 
-  for (const kind of ['volume', 'chapter', 'magazine']) {
-    const works = db.works.filter((e) => e.kind === kind && e.inEdition);
-    const fileIds = new Set(works.map((e) => e.workFileId).filter(Boolean));
-    const downloaded = works.filter((e) => e.workFileId).length;
-    const unreleased = works.filter(
-      (e) => Date.parse(e.releaseDateUtc) > now
+  for (const name of ['volume', 'chapter', 'issue', 'magazine']) {
+    const ofKind = db.works.filter((work) =>
+      work.kind === 'chapter'
+        ? name === (issueSeries.has(work.seriesId) ? 'issue' : 'chapter')
+        : work.kind === name
+    );
+    const works = ofKind.filter(
+      (work) =>
+        (work.inEdition || isMonitored(work)) &&
+        (name !== 'volume' || (work.volumeNumber ?? 0) > 0)
+    );
+    const withFiles = ofKind.filter((work) => work.workFileId);
+    const fileIds = new Set(withFiles.map((work) => work.workFileId));
+    const missing = works.filter((work) => !work.workFileId);
+    const isUnreleased = (work: DemoWork) =>
+      Date.parse(work.releaseDateUtc) > now;
+
+    workCounts[`${name}TotalCount`] = works.length;
+    workCounts[`${name}MonitoredCount`] = works.filter(isMonitored).length;
+    workCounts[`${name}DownloadedCount`] = works.length - missing.length;
+    workCounts[`${name}MissingCount`] = missing.filter(
+      (work) => isMonitored(work) && !isUnreleased(work)
     ).length;
-    workCounts[`${kind}TotalCount`] = works.length;
-    workCounts[`${kind}MonitoredCount`] = works.filter(
-      (e) => e.monitored
-    ).length;
-    workCounts[`${kind}DownloadedCount`] = downloaded;
-    workCounts[`${kind}MissingCount`] = works.length - downloaded - unreleased;
-    workCounts[`${kind}UnreleasedCount`] = unreleased;
-    workCounts[`${kind}FileCount`] = fileIds.size;
-    workCounts[`${kind}SizeOnDisk`] = files
+    workCounts[`${name}UnreleasedCount`] = missing.filter(isUnreleased).length;
+    workCounts[`${name}FileCount`] = fileIds.size;
+    workCounts[`${name}SizeOnDisk`] = files
       .filter((f) => fileIds.has(f.id))
       .reduce((sum, f) => sum + f.size, 0);
-    workCounts[`${kind}sWithFilesCount`] = downloaded;
+    workCounts[`${name}sWithFilesCount`] = withFiles.length;
   }
 
   const qualityNames = Array.from(new Set(files.map((f) => f.quality)));
@@ -120,7 +137,7 @@ export function statisticsResource(db: DemoDb): JsonObject {
   return {
     id: 0,
     seriesCount: db.series.length,
-    monitoredSeriesCount: db.series.filter((s) => s.monitored).length,
+    monitoredSeriesCount: db.series.filter(isSeriesMonitored).length,
     completedSeriesCount: db.series.filter((series) => {
       const { chapterCount, workFileCount } = seriesStatistics(db, series);
       return chapterCount > 0 && chapterCount === workFileCount;

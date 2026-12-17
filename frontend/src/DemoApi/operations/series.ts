@@ -7,10 +7,12 @@ import { idsFrom } from '../routes/request';
 import { searchWorks } from '../simulation/queue';
 import { addSeries, readMonitorType } from '../state/catalog';
 import {
-  applyLayout,
   collectionsOf,
-  coveredIds,
+  editionForOrdering,
   orderingFor,
+  selectEdition,
+  setSelectedEditionMonitored,
+  toggledIds,
 } from '../state/editions';
 import { folderName, seriesPath } from '../state/paths';
 import { findSeries, missingWorks } from '../state/queries';
@@ -32,7 +34,7 @@ export function setVolumeMonitored(
     return false;
   }
 
-  const members = coveredIds(works, [volume.id]);
+  const members = toggledIds(works, [volume]);
 
   for (const work of works) {
     if (members.has(work.id) && work.monitored !== monitored) {
@@ -44,12 +46,10 @@ export function setVolumeMonitored(
   return true;
 }
 
-const ORDERINGS = ['hierarchical', 'sequential', 'chronological'];
+const ORDERINGS = ['chapter', 'volume', 'magazine'].map(orderingFor);
 
-function applyOrdering(series: DemoSeries, body: JsonObject) {
-  if (typeof body.ordering === 'string' && ORDERINGS.includes(body.ordering)) {
-    series.metadata.ordering = body.ordering;
-  }
+function readOrdering(body: JsonObject) {
+  return ORDERINGS.find((ordering) => ordering === body.ordering);
 }
 
 export function updateSeries(db: DemoDb, series: DemoSeries, body: JsonObject) {
@@ -57,19 +57,10 @@ export function updateSeries(db: DemoDb, series: DemoSeries, body: JsonObject) {
     (c) => c.id === body.selectedCollectionId
   );
 
-  applyOrdering(series, body);
+  series.metadata.ordering = readOrdering(body) ?? series.metadata.ordering;
 
   if (collection && collection.id !== series.metadata.selectedCollectionId) {
-    series.metadata.selectedCollectionId = collection.id;
-    series.metadata.ordering = orderingFor(collection.kind);
-    applyLayout(
-      series,
-      db.works.filter((e) => e.seriesId === series.id)
-    );
-  }
-
-  if (typeof body.monitored === 'boolean') {
-    series.monitored = body.monitored;
+    selectEdition(db, series, collection);
   }
 
   if (typeof body.qualityProfileId === 'number') {
@@ -82,6 +73,10 @@ export function updateSeries(db: DemoDb, series: DemoSeries, body: JsonObject) {
 
   if (typeof body.volumeFolder === 'boolean') {
     series.volumeFolder = body.volumeFolder;
+  }
+
+  if (typeof body.editionFolder === 'boolean') {
+    series.editionFolder = body.editionFolder;
   }
 
   if (typeof body.monitorNewItems === 'string') {
@@ -107,6 +102,21 @@ export function updateSeries(db: DemoDb, series: DemoSeries, body: JsonObject) {
   broadcast('series', 'updated', resource);
 
   return resource;
+}
+
+export function editSeries(db: DemoDb, series: DemoSeries, body: JsonObject) {
+  const { ordering, monitored, ...changes } = body;
+  const collection = editionForOrdering(series, ordering);
+
+  if (collection) {
+    selectEdition(db, series, collection);
+  }
+
+  if (typeof monitored === 'boolean') {
+    setSelectedEditionMonitored(db, series, monitored);
+  }
+
+  return updateSeries(db, series, changes);
 }
 
 export function deleteSeries(
@@ -164,12 +174,14 @@ export function addSeriesFromBody(db: DemoDb, body: JsonObject) {
   const addOptions = (body.addOptions ?? {}) as JsonObject;
   const series = addSeries(db, String(body.foreignSeriesId), {
     qualityProfileId: Number(body.qualityProfileId) || undefined,
-    monitored: body.monitored !== false,
+    ordering: readOrdering(body),
     monitor: readMonitorType(addOptions.monitor ?? 'all') ?? 'unknown',
     seriesType:
       typeof body.seriesType === 'string' ? body.seriesType : undefined,
     volumeFolder:
       typeof body.volumeFolder === 'boolean' ? body.volumeFolder : undefined,
+    editionFolder:
+      typeof body.editionFolder === 'boolean' ? body.editionFolder : undefined,
     monitorNewItems:
       typeof body.monitorNewItems === 'string'
         ? body.monitorNewItems
@@ -189,8 +201,6 @@ export function addSeriesFromBody(db: DemoDb, body: JsonObject) {
       },
     ]);
   }
-
-  applyOrdering(series, body);
 
   const resource = seriesResource(db, series);
 

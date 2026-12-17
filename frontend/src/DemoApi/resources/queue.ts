@@ -130,7 +130,7 @@ export function queueResource(
     volumeWorkIds: volumeIds(db, works),
     volumes: queueVolumes(works),
     chaptersWithFilesCount: works.filter((e) => e.workFileId).length,
-    isSplitPart: false,
+    isChapterPart: false,
     isFullVolume: !!item.release.fullVolume,
     languages: [ENGLISH],
     quality: qualityModel(item.release.quality),

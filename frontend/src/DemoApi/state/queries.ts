@@ -69,10 +69,8 @@ interface CutoffWorkQuery extends WorkQuery {
   qualityIds?: number[];
 }
 
-export function isMonitored(db: DemoDb, work: DemoWork) {
-  return (
-    work.monitored && !!db.series.find((s) => s.id === work.seriesId)?.monitored
-  );
+export function isMonitored(work: DemoWork) {
+  return work.monitored && !!work.inMonitoredEdition;
 }
 
 function newestFirst(a: DemoWork, b: DemoWork) {
@@ -93,9 +91,9 @@ export function missingWorks(
   return db.works
     .filter(
       (e) =>
-        isMonitored(db, e) === monitored &&
+        isMonitored(e) === monitored &&
         !e.workFileId &&
-        e.inEdition &&
+        (e.inEdition || isMonitored(e)) &&
         e.kind !== 'partialChapter' &&
         (includeSpecials || e.countType !== 'extra') &&
         (!e.releaseDateUtc || Date.parse(e.releaseDateUtc) < now) &&
@@ -122,8 +120,8 @@ export function cutoffUnmetWorks(
 
       return (
         !!file &&
-        e.inEdition &&
-        isMonitored(db, e) === monitored &&
+        (e.inEdition || isMonitored(e)) &&
+        isMonitored(e) === monitored &&
         isCutoffUnmet(db, file) &&
         (!qualityIds.length ||
           qualityIds.includes(getQuality(file.quality).id)) &&

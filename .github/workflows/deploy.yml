@@ -25,10 +25,13 @@ jobs:
           node-version: 22
           cache: yarn
 
+      - id: ocularr
+        run: echo "ref=$(cat .ocularr-ref)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
         with:
           repository: Cularr/Ocularr
-          ref: develop
+          ref: ${{ steps.ocularr.outputs.ref }}
           path: .cache/ocularr-source
           token: ${{ secrets.OCULARR_SOURCE_TOKEN || github.token }}
 

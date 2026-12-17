@@ -1,8 +1,14 @@
 import { DemoSeries, DemoWork, DemoWorkFile, JsonObject } from '../DemoTypes';
+import { renderFormat } from '../naming';
 import { storedValues } from '../providers/fields';
 import { relativeFilePath, workFileResource } from '../resources/work';
 import { idsFrom } from '../routes/request';
-import { renderFormat } from '../settings';
+import {
+  editionFolder,
+  editionTokens,
+  fileEdition,
+  usesChapterFolder,
+} from '../state/editionFolders';
 import { coveredIds } from '../state/editions';
 import { seriesPath } from '../state/paths';
 import { DemoDb } from '../state/store';
@@ -101,16 +107,23 @@ function renamePath(
     );
   const first = ordered[0];
   const volume = works[0].volumeNumber ?? 0;
+  const edition = fileEdition(db, series, works);
+  const volumes = db.works.filter(
+    (work) =>
+      work.seriesId === series.id &&
+      work.kind === 'volume' &&
+      (work.numberLabel?.trim() ? Number(work.numberLabel) : work.number) ===
+        volume
+  );
+  const editionVolumes =
+    edition?.id === series.metadata.selectedCollectionId
+      ? []
+      : volumes.filter((work) => edition?.workIds.includes(work.id));
   const volumeTitle =
-    db.works.find(
-      (work) =>
-        work.seriesId === series.id &&
-        work.kind === 'volume' &&
-        work.inEdition &&
-        (work.numberLabel?.trim() ? Number(work.numberLabel) : work.number) ===
-          volume &&
-        work.title.trim()
-    )?.title ?? '';
+    (editionVolumes.length
+      ? editionVolumes
+      : volumes.filter((work) => work.inEdition)
+    ).find((work) => work.title.trim())?.title ?? '';
   const currentName =
     existingPath.split(/[/\\]/).pop() ||
     relativeFilePath(db, { ...file, relativePath: undefined }, series)
@@ -145,6 +158,7 @@ function renamePath(
     ...seriesTitleTokens(series),
     'series type': seriesType.charAt(0).toUpperCase() + seriesType.slice(1),
     'series status': SERIES_STATUS[series.status],
+    ...editionTokens(edition, series),
     'volume title': volumeTitle,
     'volume cleantitle': cleanTitle(volumeTitle),
     'chapter title': titles,
@@ -183,11 +197,28 @@ function renamePath(
       )
     );
   const name = format(chapterFormat, true);
-  const folder =
-    series.volumeFolder === false
+  const volumeFolder =
+    series.volumeFolder === false || usesChapterFolder(series, works[0])
       ? ''
       : format(volume === 0 ? 'specialsFolderFormat' : 'volumeFolderFormat');
-  return [folder, `${name}${extension || '.cbz'}`].filter(Boolean).join('/');
+
+  return [
+    clean(
+      editionFolder(series, works[0], edition, (tokens) =>
+        renderFormat(
+          String(naming.editionFolderFormat ?? ''),
+          volume,
+          [],
+          date,
+          { ...values, ...tokens }
+        )
+      )
+    ),
+    volumeFolder,
+    `${name}${extension || '.cbz'}`,
+  ]
+    .filter(Boolean)
+    .join('/');
 }
 
 function previewRow(

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Feed">
+  <rect id="feed-background" width="256" height="256" rx="55" fill="#213361"/>
+  <g id="feed-signal">
+    <circle id="feed-dot" cx="68" cy="189" r="24" fill="#b0c3f0"/>
+    <path id="feed-inner-wave" fill="#9893d2" d="M44 97 A116 116 0 0 1 160 213 H126 A82 82 0 0 0 44 131 Z"/>
+    <path id="feed-outer-wave" fill="#8079bf" d="M44 38 A175 175 0 0 1 219 213 H184 A140 140 0 0 0 44 73 Z"/>
+  </g>
+</svg>

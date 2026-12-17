@@ -3,6 +3,7 @@ import { JsonObject } from '../DemoTypes';
 import {
   addSeriesFromBody,
   deleteSeries,
+  editSeries,
   setVolumeMonitored,
   updateSeries,
 } from '../operations/series';
@@ -13,6 +14,10 @@ import {
   readMonitorType,
   toDemoSeries,
 } from '../state/catalog';
+import {
+  setEditionsMonitored,
+  setSelectedEditionMonitored,
+} from '../state/editions';
 import { folderName, seriesPath } from '../state/paths';
 import { findSeries } from '../state/queries';
 import { DemoDb } from '../state/store';
@@ -43,7 +48,7 @@ function lookup(db: DemoDb, term: string) {
       }
 
       return {
-        ...lookupResource(toDemoSeries(seriesData, 0)),
+        ...lookupResource(toDemoSeries(seriesData, 0, { monitored: false })),
         isExcluded: db.collections.importlistexclusion.some(
           (exclusion) =>
             exclusion.foreignSeriesId === seriesData.foreignSeriesId
@@ -92,7 +97,7 @@ export const seriesRoutes: Route[] = [
 
       return db.series
         .filter((s) => ids.includes(s.id))
-        .map((s) => updateSeries(db, s, body));
+        .map((s) => editSeries(db, s, body));
     },
   },
   {
@@ -186,8 +191,32 @@ export const seriesRoutes: Route[] = [
     },
   },
   {
+    method: 'PUT',
+    pattern: /^\/collection\/monitor$/,
+    status: 204,
+    handler: (db, request) => {
+      const body = objectBody(request);
+      const series = findSeries(db, Number(body.seriesId));
+
+      if (!series) {
+        return undefined;
+      }
+
+      setEditionsMonitored(
+        db,
+        series,
+        idsFrom(body, 'collectionIds'),
+        body.monitored === true
+      );
+      broadcast('series', 'updated', seriesResource(db, series));
+
+      return {};
+    },
+  },
+  {
     method: 'POST',
     pattern: /^\/volumepass$/,
+    status: 204,
     handler: (db, request) => {
       const body = objectBody(request);
       const monitor = readMonitorType(
@@ -202,7 +231,7 @@ export const seriesRoutes: Route[] = [
         }
 
         if (typeof item.monitored === 'boolean') {
-          series.monitored = item.monitored;
+          setSelectedEditionMonitored(db, series, item.monitored);
         }
 
         if (Array.isArray(item.volumes)) {
@@ -225,7 +254,7 @@ export const seriesRoutes: Route[] = [
         }
 
         if (monitor === 'none') {
-          series.monitored = false;
+          setSelectedEditionMonitored(db, series, false);
         }
 
         if (monitor) {

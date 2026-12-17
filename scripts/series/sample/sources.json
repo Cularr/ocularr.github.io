@@ -1,5 +1,17 @@
 [
   {
+    "code": "anisearch",
+    "title": "aniSearch",
+    "text": "Modified metadata from [aniSearch](https://www.anisearch.com/) used under its [copyright conditions](https://www.anisearch.com/faq#copyright). [Support aniSearch](https://www.anisearch.com/faq/premium).",
+    "iconUrl": "/demo/SourceIcons/anisearch.2aff52446c.svg"
+  },
+  {
+    "code": "bangumi",
+    "title": "Bangumi",
+    "text": "Modified metadata from [Bangumi](https://bgm.tv/) licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Contribute to Bangumi](https://bgm.tv/group/wiki).",
+    "iconUrl": "/demo/SourceIcons/bangumi.600b723c3e.svg"
+  },
+  {
     "code": "comicvine",
     "title": "Comic Vine",
     "text": "Modified metadata from [Comic Vine](https://comicvine.gamespot.com/), subject to its [terms of use](https://comicvine.gamespot.com/api/). [Contribute to Comic Vine](https://comicvine.gamespot.com/forums/editing-tools-2761/wiki-guidebook-on-where-to-help-2048627/).",
@@ -9,7 +21,7 @@
     "code": "gcd",
     "title": "Grand Comics Database",
     "text": "Modified metadata from [Grand Comics Database](https://www.comics.org/) licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cover images are excluded by that licence. [Support GCD](https://www.comics.org/donate/).",
-    "iconUrl": "/demo/SourceIcons/gcd.d7f860e2c4.svg"
+    "iconUrl": "/demo/SourceIcons/gcd.99abd6a780.svg"
   },
   {
     "code": "hanmoto",
@@ -21,19 +33,19 @@
     "code": "jajanken",
     "title": "jajanken",
     "text": "Modified metadata from [jajanken](https://www.jajanken.net/). Third-party data follows its [source's terms](https://www.jajanken.net/about).",
-    "iconUrl": "/demo/SourceIcons/jajanken.87eac449ba.svg"
+    "iconUrl": "/demo/SourceIcons/jajanken.572569bbfd.svg"
   },
   {
     "code": "jumpfinder",
     "title": "JumpFinder",
     "text": "Modified metadata from [JumpFinder](https://jumpfinder.com/) and the contributors of the [Jump Wiki on Fandom](https://jump.fandom.com/), licensed under [CC BY-SA](https://www.fandom.com/licensing).",
-    "iconUrl": "/demo/SourceIcons/jumpfinder.d52dccb5e7.png"
+    "iconUrl": "/demo/SourceIcons/jumpfinder.0a69345230.svg"
   },
   {
     "code": "mangabaka",
     "title": "MangaBaka",
     "text": "Modified metadata from [MangaBaka](https://mangabaka.org/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party data follows its source's terms. [Support MangaBaka](https://opencollective.com/mangabaka/donate).",
-    "iconUrl": "/demo/SourceIcons/mangabaka.d27ea6002a.png"
+    "iconUrl": "/demo/SourceIcons/mangabaka.2a001dcdc8.svg"
   },
   {
     "code": "mangadb",
@@ -50,7 +62,7 @@
   {
     "code": "mangaupdates",
     "title": "MangaUpdates",
-    "text": "Modified metadata from [MangaUpdates](https://www.mangaupdates.com/) used under its [API acceptable use policy](https://api.mangaupdates.com/#section/Acceptable-Use-Policy).",
+    "text": "Modified metadata from [MangaUpdates](https://www.mangaupdates.com/) used under its [API acceptable use policy](https://api.mangaupdates.com/#section/Acceptable-Use-Policy). [Contribute to MangaUpdates](https://www.mangaupdates.com/site/faq/3#item13).",
     "iconUrl": "/demo/SourceIcons/mangaupdates.d4f7a4d9ad.svg"
   },
   {
@@ -63,7 +75,7 @@
     "code": "metron",
     "title": "Metron",
     "text": "Modified metadata from [Metron](https://metron.cloud/) licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cover images are excluded by that licence. [Support Metron](https://opencollective.com/metron).",
-    "iconUrl": "/demo/SourceIcons/metron.fccb849818.svg"
+    "iconUrl": "/demo/SourceIcons/metron.3ca84d6488.svg"
   },
   {
     "code": "opentome",
@@ -72,15 +84,21 @@
     "iconUrl": "/demo/SourceIcons/opentome.4bd9602e6b.svg"
   },
   {
-    "code": "feeds",
-    "title": "Release Feeds",
-    "text": "Contains release data from public release feeds, compiled and modified by Gutter. Each feed's own terms govern the data that came from it.",
-    "iconUrl": "/demo/SourceIcons/feeds.561e908061.svg"
+    "code": "publishers",
+    "title": "Publishers and Release Feeds",
+    "text": "Modified metadata in the form of facts from publisher sites and public release feeds.",
+    "iconUrl": "/demo/SourceIcons/publishers.b2cb0fa0ed.svg"
   },
   {
     "code": "versedb",
     "title": "VerseDB",
-    "text": "Modified metadata from [VerseDB](https://versedb.com/) used under its [API terms](https://versedb.com/policy/terms). Comic book data from [VerseDB](https://versedb.com/).",
+    "text": "Modified metadata from [VerseDB](https://versedb.com/) used under its [API terms](https://versedb.com/policy/terms). Comic book data from [VerseDB](https://versedb.com/). [Contribute to VerseDB](https://versedb.com/edits).",
     "iconUrl": "/demo/SourceIcons/versedb.27a4d0d973.svg"
+  },
+  {
+    "code": "wikidata",
+    "title": "Wikidata",
+    "text": "Modified metadata from [Wikidata](https://www.wikidata.org/) licensed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Contribute to Wikidata](https://www.wikidata.org/wiki/Wikidata:Contribute).",
+    "iconUrl": "/demo/SourceIcons/wikidata.f04380628e.svg"
   }
 ]

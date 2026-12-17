@@ -30,7 +30,6 @@ type SampleSeries = Pick<
       kind: SeriesData['works'][number]['kind'];
       language?: string;
       medium?: string;
-      format?: string;
       editionId?: string;
       editionName?: string;
       synthetic: boolean;

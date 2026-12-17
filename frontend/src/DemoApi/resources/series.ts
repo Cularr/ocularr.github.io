@@ -2,11 +2,50 @@ import { ENGLISH } from '../constants';
 import { DemoSeries, DemoWork, JsonObject, QualityInfo } from '../DemoTypes';
 import { qualityModel } from '../qualities/model';
 import { cleanTitle, slug } from '../slug';
+import { collectionsOf } from '../state/editions';
 import { folderName, seriesFolder, seriesPath } from '../state/paths';
+import { isMonitored } from '../state/queries';
 import { DemoDb } from '../state/store';
 
 function seriesSlug(series: DemoSeries) {
   return slug(series.title);
+}
+
+const COUNTED_KINDS = ['chapter', 'volume', 'magazine'];
+
+function countedWorks(works: DemoWork[]) {
+  const hidden = works.filter(
+    (work) =>
+      !work.inEdition && isMonitored(work) && COUNTED_KINDS.includes(work.kind)
+  );
+  const volumeIds = new Set(
+    works.filter((work) => work.kind === 'volume').map((work) => work.id)
+  );
+  const parentIds = (chapters: DemoWork[]) =>
+    new Set(
+      chapters
+        .filter((work) => work.kind === 'chapter')
+        .flatMap((work) => work.parentWorkIds)
+        .filter((id) => volumeIds.has(id))
+    );
+  const boundIds = parentIds(works);
+  const hiddenIds = parentIds(hidden);
+  const hasChapters = works.some(
+    (work) => work.inEdition && work.kind === 'chapter'
+  );
+
+  return {
+    edition: works.filter(
+      (work) =>
+        work.inEdition &&
+        COUNTED_KINDS.includes(work.kind) &&
+        (work.kind !== 'volume' ||
+          (!boundIds.has(work.id) && (boundIds.size > 0 || !hasChapters)))
+    ),
+    hidden: hidden.filter(
+      (work) => work.kind !== 'volume' || !hiddenIds.has(work.id)
+    ),
+  };
 }
 
 export function seriesStatistics(
@@ -16,7 +55,8 @@ export function seriesStatistics(
 ) {
   const now = Date.now();
   const seriesWorks = db.works.filter((work) => work.seriesId === series.id);
-  let works = seriesWorks.filter((work) => work.inEdition);
+  const { edition, hidden } = countedWorks(seriesWorks);
+  let works = [...edition, ...hidden];
   let files = db.workFiles.filter((file) => file.seriesId === series.id);
 
   if (volume) {
@@ -39,15 +79,13 @@ export function seriesStatistics(
   }
 
   const fileIds = new Set(files.map((file) => file.id));
-  const workFileCount = works.filter((work) =>
-    fileIds.has(work.workFileId)
-  ).length;
-  const chapterTotal = works.filter(
-    (work) =>
-      fileIds.has(work.workFileId) ||
-      (work.monitored &&
-        (!work.releaseDateUtc || Date.parse(work.releaseDateUtc) <= now))
-  ).length;
+  const hasFile = (work: DemoWork) => fileIds.has(work.workFileId);
+  const isCounted = (work: DemoWork) =>
+    hasFile(work) ||
+    (work.monitored &&
+      (!work.releaseDateUtc || Date.parse(work.releaseDateUtc) <= now));
+  const workFileCount = works.filter(hasFile).length;
+  const chapterTotal = works.filter(isCounted).length;
   const qualities = Array.from(
     new Map(
       files.map((file) => {
@@ -94,6 +132,13 @@ export function seriesStatistics(
     releaseTypes: Array.from(
       new Set(files.map((file) => file.releaseType ?? 'singleChapter'))
     ),
+    ...(!volume && {
+      editionChapterCount: edition.filter(isCounted).length,
+      editionWorkFileCount: edition.filter(hasFile).length,
+      hiddenEditionsMonitored: collectionsOf(series.metadata).filter(
+        (c) => c.monitored && c.id !== series.metadata.selectedCollectionId
+      ).length,
+    }),
   };
 }
 
@@ -113,6 +158,7 @@ function baseResource(series: DemoSeries) {
     status: series.status === 'ended' ? 'completed' : 'ongoing',
     ended: series.status === 'ended',
     overview: series.overview,
+    mainOverview: series.overview,
     originalLanguage: ENGLISH,
     language: ENGLISH,
     originalTitle: series.title,
@@ -132,7 +178,10 @@ function baseResource(series: DemoSeries) {
 export function seriesResource(db: DemoDb, series: DemoSeries): JsonObject {
   const now = Date.now();
   const works = seriesEditionWorks(db, series.id);
-  const releaseDates = works
+  const { edition, hidden } = countedWorks(
+    db.works.filter((work) => work.seriesId === series.id)
+  );
+  const releaseDates = [...edition, ...hidden]
     .filter((work) => work.monitored)
     .map((work) => Date.parse(work.releaseDateUtc))
     .filter(Number.isFinite)
@@ -150,7 +199,6 @@ export function seriesResource(db: DemoDb, series: DemoSeries): JsonObject {
     folders: [{ language: ENGLISH, folder: folderName(path) }],
     path,
     qualityProfileId: series.qualityProfileId,
-    monitored: series.monitored,
     nextReleasing:
       next === undefined ? undefined : new Date(next).toISOString(),
     previousReleasing:
@@ -164,6 +212,7 @@ export function seriesResource(db: DemoDb, series: DemoSeries): JsonObject {
         .length,
     },
     volumeFolder: series.volumeFolder ?? true,
+    editionFolder: series.editionFolder ?? false,
     volumes: volumes.map((volume) => ({
       workId: volume.id,
       volumeNumber: volume.volumeNumber,
@@ -182,7 +231,7 @@ export function lookupResource(series: DemoSeries) {
     folders: [{ language: ENGLISH, folder: seriesFolder(series) }],
     qualityProfileId: 0,
     volumeFolder: false,
-    monitored: false,
+    editionFolder: false,
     volumes: [],
     tags: [],
     added: '0001-01-01T00:00:00Z',

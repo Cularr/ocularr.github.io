@@ -37,6 +37,7 @@ export interface SeriesWork {
   title: string;
   releaseDateUtc: string;
   inEdition: boolean;
+  inMonitoredEdition?: boolean;
   parentWorkIds: number[];
   pageCount?: number;
   isbn?: string;
@@ -82,11 +83,11 @@ export interface DemoSeries {
   genres: string[];
   rating: number;
   overview: string;
-  monitored: boolean;
   added: string;
   tags: number[];
   seriesType?: string;
   volumeFolder?: boolean;
+  editionFolder?: boolean;
   monitorNewItems?: string;
   path?: string;
 }
